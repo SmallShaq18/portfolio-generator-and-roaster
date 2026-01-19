@@ -1,10 +1,12 @@
 // frontend/src/App.tsx
 
+import { Link } from 'react-router-dom';
 import { useState, useEffect, useCallback } from 'react';
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { Builder } from './components/Builder';
 import { Preview } from './components/PortfolioPreview';
-import { CodeRoaster } from './components/Roaster';
+import {CodeRoaster} from './components/Roaster';
+import LandingPage from './pages/HomePage';
 import type { AppState, PortfolioData, Template, Theme } from './types/portfolio';
 import { loadState, saveState, debounce } from './utils/storage';
 
@@ -81,19 +83,21 @@ function PortfolioBuilder() {
   return (
     <div className=" flex flex-col">
       {/* Header */}
-      <header className="bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg">
+      <header className="bg-black text-white shadow-lg">
+        <div className="md:hidden">
+                  <Link
+                    to="/"
+                    className="inline-block text-white/70 m-2 font-black text-sm hover:text-white transform hover:scale-105 transition-all"
+                  >
+                    ← Back
+                  </Link>
+                </div>
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           <h1 className="text-2xl font-bold">Portfolio Generator</h1>
           <div className="flex gap-4 items-center">
-            <Link
-              to="/roaster"
-              className="px-5 py-2 bg-yellow-400 text-black rounded-lg hover:bg-yellow-300 font-bold transition-colors"
-            >
-              🔥 Code Roaster
-            </Link>
             <button
               onClick={() => setShowPreview(!showPreview)}
-              className="md:hidden px-5 py-2 bg-white text-blue-600 rounded-lg hover:bg-gray-100 font-semibold transition-colors"
+              className="md:hidden px-5 py-2 bg-white text-black rounded-lg hover:bg-gray-100 font-semibold transition-colors"
             >
               {showPreview ? 'Edit' : 'Preview'}
             </button>
@@ -125,7 +129,7 @@ function PortfolioBuilder() {
           </div>
 
           {/* Preview */}
-          <div className={`${showPreview ? 'block' : 'hidden md:block'} h-full border-l-4 border-gray-300`}>
+          <div className={`${showPreview ? 'block' : 'hidden md:block'} h-full border-l-0 md:border-l-4 border-gray-300 `}>
             <Preview
               data={state.data}
               template={state.selectedTemplate}
@@ -143,8 +147,9 @@ function PortfolioBuilder() {
 function App() {
   return (
       <Routes>
-        <Route path="/" element={<PortfolioBuilder />} />
-        <Route path="/roaster" element={<CodeRoaster />} />
+        <Route path="/" element={<LandingPage />} />
+        <Route path="generator" element={<PortfolioBuilder />} />
+        <Route path="/roast" element={<CodeRoaster />} />
       </Routes>
   );
 }

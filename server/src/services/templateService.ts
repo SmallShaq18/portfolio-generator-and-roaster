@@ -14,14 +14,13 @@ export function getTemplateComponent(template: string): string {
   }
 }
 
-// REPLACEMENT for getMinimalTemplate()
-
-function getMinimalTemplate(): string {
-  return `// frontend/src/templates/MinimalTemplate.tsx
-// Design: Professional Minimal - Clean lines, elegant spacing, sophisticated
+// EXACT COPY of frontend/src/templates/MinimalTemplate.tsx
+export function getMinimalTemplate(): string {
+  return `// MinimalTemplate.tsx
+// Design: Clean, professional, elegant - inspired by modern minimalism
 
 import React from 'react';
-import type { PortfolioData, Theme } from '../types/portfolio';
+import type { PortfolioData, Theme } from './types';
 
 interface Props {
   data: PortfolioData;
@@ -32,120 +31,137 @@ export const MinimalTemplate: React.FC<Props> = ({ data, theme }) => {
   const isDark = theme === 'dark';
   
   return (
-    <div className={\`min-h-screen \${isDark ? 'bg-slate-900' : 'bg-white'}\`}>
-      {/* Navigation */}
-      <nav className={\`border-b \${isDark ? 'border-slate-700 bg-slate-900' : 'border-gray-200 bg-white'}\`}>
-        <div className="max-w-6xl mx-auto px-6 py-4">
-          <div className="flex justify-between items-center">
-            <h1 className={\`text-2xl font-semibold \${isDark ? 'text-white' : 'text-gray-900'}\`}>
+    <div className={\`min-h-screen transition-colors duration-300 \${isDark ? 'bg-slate-900' : 'bg-white'}\`}>
+      <div className="max-w-4xl mx-auto px-6 py-16 lg:py-24">
+        
+        {/* Bio Section */}
+        <section className="mb-16">
+          <div className="space-y-3">
+            <h1 className={\`text-5xl font-bold tracking-tight \${isDark ? 'text-white' : 'text-slate-900'}\`}>
               {data.bio.name}
             </h1>
-            <div className="flex gap-6">
-              <a href="#about" className={\`hover:underline \${isDark ? 'text-slate-300' : 'text-gray-700'}\`}>About</a>
-              <a href="#skills" className={\`hover:underline \${isDark ? 'text-slate-300' : 'text-gray-700'}\`}>Skills</a>
-              <a href="#projects" className={\`hover:underline \${isDark ? 'text-slate-300' : 'text-gray-700'}\`}>Projects</a>
-              <a href="#contact" className={\`hover:underline \${isDark ? 'text-slate-300' : 'text-gray-700'}\`}>Contact</a>
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero */}
-      <section id="about" className="py-20">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="max-w-3xl">
-            <h2 className={\`text-5xl font-bold mb-4 \${isDark ? 'text-white' : 'text-gray-900'}\`}>
+            <p className={\`text-xl font-medium \${isDark ? 'text-slate-400' : 'text-slate-600'}\`}>
               {data.bio.role}
-            </h2>
-            <p className={\`text-xl leading-relaxed \${isDark ? 'text-slate-300' : 'text-gray-600'}\`}>
-              {data.bio.about}
             </p>
           </div>
-        </div>
-      </section>
+          <div className={\`mt-6 max-w-2xl text-base leading-relaxed \${isDark ? 'text-slate-300' : 'text-slate-700'}\`}>
+            {data.bio.about}
+          </div>
+        </section>
 
-      {/* Skills */}
-      {data.skills.length > 0 && (
-        <section id="skills" className={\`py-20 \${isDark ? 'bg-slate-800' : 'bg-gray-50'}\`}>
-          <div className="max-w-6xl mx-auto px-6">
-            <h3 className={\`text-3xl font-bold mb-8 \${isDark ? 'text-white' : 'text-gray-900'}\`}>Skills</h3>
+        {/* Skills Section */}
+        {data.skills.length > 0 && (
+          <section className="mt-16">
+            <h2 className={\`text-xs font-semibold uppercase tracking-widest mb-6 \${isDark ? 'text-slate-500' : 'text-slate-400'}\`}>
+              Skills & Technologies
+            </h2>
             <div className="flex flex-wrap gap-3">
-              {data.skills.map((skill, idx) => (
+              {data.skills.map((skill) => (
                 <span
-                  key={idx}
-                  className={\`px-6 py-3 text-sm font-medium rounded \${isDark ? 'bg-slate-700 text-slate-200' : 'bg-white text-gray-700 shadow-sm'}\`}
+                  key={skill}
+                  className={\`
+                    px-4 py-2 text-sm font-medium rounded-lg
+                    transition-all duration-300 hover:scale-105
+                    \${isDark
+                      ? 'bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700'
+                      : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
+                    }
+                  \`}
                 >
                   {skill}
                 </span>
               ))}
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-      {/* Projects */}
-      {data.projects.length > 0 && (
-        <section id="projects" className="py-20">
-          <div className="max-w-6xl mx-auto px-6">
-            <h3 className={\`text-3xl font-bold mb-12 \${isDark ? 'text-white' : 'text-gray-900'}\`}>Projects</h3>
-            <div className="grid md:grid-cols-2 gap-8">
-              {data.projects.map(project => (
-                <div
+        {/* Projects Section */}
+        {data.projects.length > 0 && (
+          <section className="mt-20">
+            <h2 className={\`text-xs font-semibold uppercase tracking-widest mb-8 \${isDark ? 'text-slate-500' : 'text-slate-400'}\`}>
+              Selected Projects
+            </h2>
+            <div className="space-y-8">
+              {data.projects.map((project) => (
+                <article
                   key={project.id}
-                  className={\`p-8 rounded-lg \${isDark ? 'bg-slate-800 border border-slate-700' : 'bg-gray-50 border border-gray-200'}\`}
+                  className={\`
+                    group rounded-2xl p-8
+                    transition-all duration-300 hover:-translate-y-1
+                    \${isDark
+                      ? 'bg-slate-800/50 hover:bg-slate-800 border border-slate-700/50'
+                      : 'bg-white hover:bg-slate-50 border border-slate-200 shadow-sm hover:shadow-md'
+                    }
+                  \`}
                 >
-                  <h4 className={\`text-2xl font-semibold mb-3 \${isDark ? 'text-white' : 'text-gray-900'}\`}>
+                  <h3 className={\`text-xl font-semibold mb-3 \${isDark ? 'text-white' : 'text-slate-900'}\`}>
                     {project.title}
-                  </h4>
-                  <p className={\`mb-4 \${isDark ? 'text-slate-300' : 'text-gray-600'}\`}>
+                  </h3>
+                  <p className={\`text-base leading-relaxed mb-4 \${isDark ? 'text-slate-300' : 'text-slate-600'}\`}>
                     {project.description}
                   </p>
+
                   {project.link && (
                     <a
                       href={project.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={\`inline-flex items-center font-medium hover:underline \${isDark ? 'text-blue-400' : 'text-blue-600'}\`}
+                      className={\`
+                        inline-flex items-center gap-2 text-sm font-medium transition-colors
+                        \${isDark ? 'text-slate-300 hover:text-white' : 'text-slate-700 hover:text-slate-900'}
+                      \`}
                     >
-                      View Project →
+                      <span>View Project</span>
+                      <svg
+                        className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                      </svg>
                     </a>
                   )}
-                </div>
+                </article>
               ))}
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-      {/* Contact */}
-      {data.socials.length > 0 && (
-        <section id="contact" className={\`py-20 \${isDark ? 'bg-slate-800' : 'bg-gray-50'}\`}>
-          <div className="max-w-6xl mx-auto px-6">
-            <h3 className={\`text-3xl font-bold mb-8 \${isDark ? 'text-white' : 'text-gray-900'}\`}>Get In Touch</h3>
-            <div className="flex flex-wrap gap-4">
+        {/* Contact Section */}
+        {data.socials.length > 0 && (
+          <section
+            className="mt-20 pt-12 border-t"
+            style={{
+              borderColor: isDark ? 'rgb(51 65 85)' : 'rgb(226 232 240)',
+            }}
+          >
+            <h2 className={\`text-xs font-semibold uppercase tracking-widest mb-6 \${isDark ? 'text-slate-500' : 'text-slate-400'}\`}>
+              Let's Connect
+            </h2>
+            <ul className="flex flex-wrap gap-6 text-sm">
               {data.socials.map((social, idx) => (
-                <a
-                  key={idx}
-                  href={social.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={\`px-6 py-3 rounded font-medium \${isDark ? 'bg-slate-700 text-slate-200 hover:bg-slate-600' : 'bg-white text-gray-700 hover:bg-gray-100 shadow-sm'}\`}
-                >
-                  {social.platform}
-                </a>
+                <li key={idx}>
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={\`
+                      font-medium transition-colors inline-flex items-center gap-2
+                      \${isDark ? 'text-slate-300 hover:text-white' : 'text-slate-700 hover:text-slate-900'}
+                    \`}
+                  >
+                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                    <span>{social.platform}</span>
+                  </a>
+                </li>
               ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      <footer className={\`py-8 border-t \${isDark ? 'border-slate-700' : 'border-gray-200'}\`}>
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <p className={\`text-sm \${isDark ? 'text-slate-400' : 'text-gray-600'}\`}>
-            © 2024 {data.bio.name}. All rights reserved.
-          </p>
-        </div>
-      </footer>
+            </ul>
+          </section>
+        )}
+      </div>
     </div>
   );
 };
@@ -153,14 +169,14 @@ export const MinimalTemplate: React.FC<Props> = ({ data, theme }) => {
 }
 
 
-// REPLACEMENT for getModernTemplate()
 
-function getModernTemplate(): string {
-  return `// frontend/src/templates/ModernTemplate.tsx
-// Design: Bold & Vibrant - Gradients, cards, modern aesthetics
+// EXACT COPY of frontend/src/templates/ModernTemplate.tsx
+export function getModernTemplate(): string {
+  return `// ModernTemplate.tsx
+// Design: Bold, vibrant, gradient-heavy - modern and energetic
 
 import React from 'react';
-import type { PortfolioData, Theme } from '../types/portfolio';
+import type { PortfolioData, Theme } from './types';
 
 interface Props {
   data: PortfolioData;
@@ -171,116 +187,230 @@ export const ModernTemplate: React.FC<Props> = ({ data, theme }) => {
   const isDark = theme === 'dark';
   
   return (
-    <div className={\`min-h-screen \${isDark ? 'bg-gray-900' : 'bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50'}\`}>
-      {/* Hero with Gradient */}
-      <section className={\`\${isDark ? 'bg-gradient-to-r from-purple-900 to-pink-900' : 'bg-gradient-to-r from-purple-600 to-pink-600'} text-white py-24\`}>
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="max-w-3xl">
-            <h1 className="text-6xl font-bold mb-6">{data.bio.name}</h1>
-            <h2 className="text-3xl font-semibold mb-6 opacity-90">{data.bio.role}</h2>
-            <p className="text-xl leading-relaxed opacity-90">{data.bio.about}</p>
-          </div>
-        </div>
-      </section>
+    <div className={\`min-h-screen transition-colors duration-500 relative overflow-hidden \${
+      isDark ? 'bg-slate-950' : 'bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50'
+    }\`}>
+      {/* Animated background gradients */}
+      <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div
+          className={\`absolute top-0 right-0 w-[500px] h-[500px] rounded-full blur-3xl opacity-20 \${
+            isDark ? 'bg-blue-600' : 'bg-blue-400'
+          }\`}
+          style={{ animation: 'blob 7s infinite' }}
+        />
+        <div
+          className={\`absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full blur-3xl opacity-20 \${
+            isDark ? 'bg-purple-600' : 'bg-purple-400'
+          }\`}
+          style={{ animation: 'blob 7s infinite 2s' }}
+        />
+        <div
+          className={\`absolute top-1/2 left-1/2 w-[500px] h-[500px] rounded-full blur-3xl opacity-20 \${
+            isDark ? 'bg-pink-600' : 'bg-pink-400'
+          }\`}
+          style={{ animation: 'blob 7s infinite 4s' }}
+        />
+      </div>
 
-      {/* Skills Cards */}
-      {data.skills.length > 0 && (
-        <section className="py-20">
-          <div className="max-w-6xl mx-auto px-6">
-            <h3 className={\`text-4xl font-bold mb-12 \${isDark ? 'text-white' : 'text-gray-900'}\`}>
+      <main className="relative max-w-6xl mx-auto px-6 py-16 lg:py-24">
+        {/* Bio - Hero Section */}
+        <section className="relative mb-20 text-center py-20">
+          <div className="space-y-6">
+            <h1
+              className={\`text-6xl md:text-7xl font-black tracking-tight bg-gradient-to-r \${
+                isDark
+                  ? 'from-blue-400 via-purple-400 to-pink-400'
+                  : 'from-blue-600 via-purple-600 to-pink-600'
+              } bg-clip-text text-transparent\`}
+              style={{
+                backgroundSize: '200% 200%',
+                animation: 'gradient 3s ease infinite',
+              }}
+            >
+              {data.bio.name}
+            </h1>
+            <p
+              className={\`text-2xl md:text-3xl font-semibold \${
+                isDark ? 'text-slate-300' : 'text-slate-700'
+              }\`}
+            >
+              {data.bio.role}
+            </p>
+          </div>
+
+          <p
+            className={\`mt-8 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed \${
+              isDark ? 'text-slate-400' : 'text-slate-600'
+            }\`}
+          >
+            {data.bio.about}
+          </p>
+        </section>
+
+        {/* Skills */}
+        {data.skills.length > 0 && (
+          <section className="mt-24">
+            <h2
+              className={\`text-3xl font-bold mb-8 text-center bg-gradient-to-r \${
+                isDark ? 'from-blue-400 to-purple-400' : 'from-blue-600 to-purple-600'
+              } bg-clip-text text-transparent\`}
+            >
               Skills & Expertise
-            </h3>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {data.skills.map((skill, idx) => (
-                <div
-                  key={idx}
-                  className={\`p-6 rounded-xl text-center font-semibold transform hover:scale-105 transition-transform \${isDark ? 'bg-gray-800 text-purple-400 shadow-lg' : 'bg-white text-purple-600 shadow-lg hover:shadow-xl'}\`}
+            </h2>
+
+            <div className="flex flex-wrap justify-center gap-4">
+              {data.skills.map((skill) => (
+                <span
+                  key={skill}
+                  className={\`
+                    group relative px-6 py-3 font-semibold rounded-2xl
+                    transition-all duration-300 hover:scale-110 hover:-translate-y-1 cursor-default
+                    \${
+                      isDark
+                        ? 'bg-gradient-to-r from-blue-900/50 to-purple-900/50 text-blue-200 border border-blue-700/50 hover:border-blue-500'
+                        : 'bg-gradient-to-r from-blue-50 to-purple-50 text-blue-800 border border-blue-200 hover:border-blue-400 shadow-md hover:shadow-xl'
+                    }
+                  \`}
                 >
+                  <div
+                    className={\`absolute inset-0 rounded-2xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10 \${
+                      isDark ? 'bg-blue-500/20' : 'bg-blue-400/30'
+                    }\`}
+                  />
                   {skill}
-                </div>
+                </span>
               ))}
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-      {/* Projects Grid */}
-      {data.projects.length > 0 && (
-        <section className={\`py-20 \${isDark ? 'bg-gray-800' : 'bg-white'}\`}>
-          <div className="max-w-6xl mx-auto px-6">
-            <h3 className={\`text-4xl font-bold mb-12 \${isDark ? 'text-white' : 'text-gray-900'}\`}>
+        {/* Projects */}
+        {data.projects.length > 0 && (
+          <section className="mt-24">
+            <h2
+              className={\`text-3xl font-bold mb-12 text-center bg-gradient-to-r \${
+                isDark ? 'from-purple-400 to-pink-400' : 'from-purple-600 to-pink-600'
+              } bg-clip-text text-transparent\`}
+            >
               Featured Projects
-            </h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            </h2>
+
+            <div className="grid md:grid-cols-2 gap-8">
               {data.projects.map((project) => (
-                <div
+                <article
                   key={project.id}
-                  className={\`rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-shadow \${isDark ? 'bg-gray-900' : 'bg-gradient-to-br from-purple-50 to-pink-50'}\`}
+                  className={\`
+                    group relative rounded-3xl p-8
+                    transition-all duration-500 hover:-translate-y-2 overflow-hidden
+                    \${
+                      isDark
+                        ? 'bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 hover:border-purple-500/50'
+                        : 'bg-white border border-slate-200 hover:border-purple-300 shadow-lg hover:shadow-2xl'
+                    }
+                  \`}
                 >
-                  <div className="p-8">
-                    <h4 className={\`text-2xl font-bold mb-4 \${isDark ? 'text-white' : 'text-gray-900'}\`}>
+                  <div
+                    className={\`absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 bg-gradient-to-br \${
+                      isDark ? 'from-blue-500 to-purple-500' : 'from-blue-400 to-purple-400'
+                    }\`}
+                  />
+
+                  <div className="relative z-10">
+                    <h3
+                      className={\`text-2xl font-bold mb-4 \${
+                        isDark ? 'text-white' : 'text-slate-900'
+                      }\`}
+                    >
                       {project.title}
-                    </h4>
-                    <p className={\`mb-6 leading-relaxed \${isDark ? 'text-gray-300' : 'text-gray-700'}\`}>
+                    </h3>
+                    <p
+                      className={\`text-base leading-relaxed mb-6 \${
+                        isDark ? 'text-slate-300' : 'text-slate-600'
+                      }\`}
+                    >
                       {project.description}
                     </p>
+
                     {project.link && (
                       <a
                         href={project.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={\`inline-flex items-center px-6 py-3 rounded-lg font-semibold transition-colors \${isDark ? 'bg-purple-600 text-white hover:bg-purple-700' : 'bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700'}\`}
+                        className={\`
+                          inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold
+                          transition-all duration-300 hover:scale-105
+                          \${
+                            isDark
+                              ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-500 hover:to-purple-500'
+                              : 'bg-gradient-to-r from-blue-500 to-purple-500 text-white hover:from-blue-600 hover:to-purple-600 shadow-md hover:shadow-lg'
+                          }
+                        \`}
                       >
-                        View Project
-                        <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
+                        <span>View Project</span>
                       </a>
                     )}
                   </div>
-                </div>
+                </article>
               ))}
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
 
-      {/* Contact CTA */}
-      {data.socials.length > 0 && (
-        <section className={\`py-20 \${isDark ? 'bg-gradient-to-r from-purple-900 to-pink-900' : 'bg-gradient-to-r from-purple-600 to-pink-600'} text-white\`}>
-          <div className="max-w-6xl mx-auto px-6 text-center">
-            <h3 className="text-4xl font-bold mb-8">Let's Connect!</h3>
-            <p className="text-xl mb-12 opacity-90">Find me on these platforms</p>
-            <div className="flex flex-wrap justify-center gap-6">
-              {data.socials.map((social, idx) => (
+        {/* Socials */}
+        {data.socials.length > 0 && (
+          <section className="mt-24 py-16 text-center">
+            <h2
+              className={\`text-3xl font-bold mb-10 bg-gradient-to-r \${
+                isDark ? 'from-pink-400 to-purple-400' : 'from-pink-600 to-purple-600'
+              } bg-clip-text text-transparent\`}
+            >
+              Let's Connect
+            </h2>
+
+            <div className="flex justify-center flex-wrap gap-4">
+              {data.socials.map((social) => (
                 <a
-                  key={idx}
+                  key={social.platform}
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={\`px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-110 \${isDark ? 'bg-gray-900 text-purple-400 hover:bg-gray-800' : 'bg-white text-purple-600 hover:shadow-2xl'}\`}
+                  className={\`
+                    group inline-flex items-center gap-3 px-6 py-3 rounded-2xl font-semibold
+                    transition-all duration-300 hover:scale-110 hover:-translate-y-1
+                    \${
+                      isDark
+                        ? 'bg-gradient-to-r from-pink-900/50 to-purple-900/50 text-pink-200 border border-pink-700/50 hover:border-pink-500'
+                        : 'bg-gradient-to-r from-pink-50 to-purple-50 text-pink-800 border border-pink-200 hover:border-pink-400 shadow-md hover:shadow-xl'
+                    }
+                  \`}
                 >
-                  {social.platform}
+                  <span>{social.platform}</span>
                 </a>
               ))}
             </div>
-          </div>
-        </section>
-      )}
+          </section>
+        )}
+      </main>
 
-      {/* Footer */}
-      <footer className={\`py-8 \${isDark ? 'bg-gray-900' : 'bg-white'}\`}>
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <p className={\`\${isDark ? 'text-gray-400' : 'text-gray-600'}\`}>
-            © 2024 {data.bio.name}. Crafted with passion.
-          </p>
-        </div>
-      </footer>
+      <style>{\`
+        @keyframes blob {
+          0%, 100% { transform: translate(0, 0) scale(1); }
+          25% { transform: translate(20px, -50px) scale(1.1); }
+          50% { transform: translate(-20px, 20px) scale(0.9); }
+          75% { transform: translate(50px, 50px) scale(1.05); }
+        }
+
+        @keyframes gradient {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+      \`}</style>
     </div>
   );
 };
 `;
 }
+
 
 
 // REPLACEMENT for getCreativeTemplate()

@@ -37,7 +37,7 @@ export const Preview: React.FC<Props> = ({ data, template, theme, onTemplateChan
           <div className="flex gap-2">
             <button
               onClick={() => onTemplateChange('minimal')}
-              className={`px-6 py-2.5 font-semibold rounded-lg transition-all ${
+              className={`px-3 py-1 md:px-6 md:py-2.5 font-semibold rounded-lg transition-all ${
                 template === 'minimal'
                   ? 'bg-black text-white shadow-md'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -47,7 +47,7 @@ export const Preview: React.FC<Props> = ({ data, template, theme, onTemplateChan
             </button>
             <button
               onClick={() => onTemplateChange('modern')}
-              className={`px-6 py-2.5 font-semibold rounded-lg transition-all ${
+              className={`px-3 py-1 md:px-6 md:py-2.5 font-semibold rounded-lg transition-all ${
                 template === 'modern'
                   ? 'bg-purple-600 text-white shadow-md'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -57,7 +57,7 @@ export const Preview: React.FC<Props> = ({ data, template, theme, onTemplateChan
             </button>
             <button
               onClick={() => onTemplateChange('creative')}
-              className={`px-6 py-2.5 font-semibold rounded-lg transition-all ${
+              className={`px-3 py-1 md:px-6 md:py-2.5 font-semibold rounded-lg transition-all ${
                 template === 'creative'
                   ? 'bg-yellow-400 text-black shadow-md'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
@@ -68,12 +68,11 @@ export const Preview: React.FC<Props> = ({ data, template, theme, onTemplateChan
           </div>
 
           {/* Theme Toggle */}
-          <div className="flex items-center gap-3">
-            <span className="text-sm font-medium text-gray-700">Theme:</span>
+          <div className="flex items-center ml-5 md:ml-0 gap-3">
             <button
               onClick={() => onThemeChange(theme === 'light' ? 'dark' : 'light')}
               className={`relative w-14 h-7 rounded-full transition-colors ${
-                theme === 'dark' ? 'bg-gray-800' : 'bg-blue-500'
+                theme === 'dark' ? 'bg-gray-800' : 'bg-slate-400'
               }`}
             >
               <div
@@ -82,7 +81,7 @@ export const Preview: React.FC<Props> = ({ data, template, theme, onTemplateChan
                 }`}
               />
             </button>
-            <span className="text-sm font-medium text-gray-700 w-12">
+            <span className="hidden md:text-sm font-medium text-gray-700 w-12">
               {theme === 'light' ? '☀️ Light' : '🌙 Dark'}
             </span>
           </div>
@@ -90,7 +89,7 @@ export const Preview: React.FC<Props> = ({ data, template, theme, onTemplateChan
       </div>
 
       {/* Template Preview */}
-      <div className="flex-1 overflow-auto bg-gray-200">
+      <div className="flex-1 bg-gray-200">
         <div className="min-h-full">
           {renderTemplate()}
         </div>

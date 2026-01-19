@@ -116,7 +116,7 @@ export const CreativeTemplate: React.FC<Props> = ({ data, theme }) => {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`px-8 py-4 font-black text-2xl transform hover:scale-110 hover:rotate-6 transition-all ${
+                  className={`px-4 md:px-8 py-2 md:py-4 font-black text-2xl transform hover:scale-110 hover:rotate-6 transition-all ${
                     isDark 
                       ? 'bg-yellow-200 text-black' 
                       : 'bg-black text-yellow-200'
@@ -132,7 +132,7 @@ export const CreativeTemplate: React.FC<Props> = ({ data, theme }) => {
       )}
 
       {/* Footer */}
-      <footer className={`py-8 text-center ${isDark ? 'bg-black' : 'bg-yellow-100'}`}>
+      <footer className={`py-8 px-2 text-xs  text-center ${isDark ? 'bg-black' : 'bg-yellow-100'}`}>
         <p className={`font-bold ${isDark ? 'text-yellow-200' : 'text-black'}`}>
           © 2024 {data.bio.name} - Made with ❤️ and chaos
         </p>

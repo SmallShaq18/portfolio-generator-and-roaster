@@ -1,9 +1,11 @@
 // backend/src/server.ts
 
+import dotenv from "dotenv";
+dotenv.config();
 import express from 'express';
 import cors from 'cors';
-import { exportRouter } from './routes/export';
-import { roastRouter } from './routes/roast';
+import { exportRouter } from './routes/export.js';
+import { roastRouter } from './routes/roast.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
