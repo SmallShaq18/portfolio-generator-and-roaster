@@ -81,8 +81,8 @@ export const Preview: React.FC<Props> = ({ data, template, theme, onTemplateChan
                 }`}
               />
             </button>
-            <span className="hidden md:text-sm font-medium text-gray-700 w-12">
-              {theme === 'light' ? '☀️ Light' : '🌙 Dark'}
+            <span className="text-sm font-medium text-gray-700 w-12">
+              {theme === 'light' ? '☀️' : '🌙'}
             </span>
           </div>
         </div>

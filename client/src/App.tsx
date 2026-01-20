@@ -9,6 +9,7 @@ import {CodeRoaster} from './components/Roaster';
 import LandingPage from './pages/HomePage';
 import type { AppState, PortfolioData, Template, Theme } from './types/portfolio';
 import { loadState, saveState, debounce } from './utils/storage';
+import { Home } from 'lucide-react';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
@@ -92,12 +93,15 @@ function PortfolioBuilder() {
                     ← Back
                   </Link>
                 </div>
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center">
+          <Link to="/" className="hidden md:block mr-6">
+            <Home size={24} />
+          </Link>
           <h1 className="text-2xl font-bold">Portfolio Generator</h1>
           <div className="flex gap-4 items-center">
             <button
               onClick={() => setShowPreview(!showPreview)}
-              className="md:hidden px-5 py-2 bg-white text-black rounded-lg hover:bg-gray-100 font-semibold transition-colors"
+              className="md:hidden px-5 py-2 ml-2 bg-white text-black rounded-lg hover:bg-gray-100 font-semibold transition-colors"
             >
               {showPreview ? 'Edit' : 'Preview'}
             </button>

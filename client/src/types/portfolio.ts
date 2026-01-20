@@ -38,29 +38,29 @@ export interface AppState {
 
 export const defaultPortfolioData: PortfolioData = {
   bio: {
-    name: 'Alex Johnson',
-    role: 'Full-Stack Developer',
+    name: 'John Doe',
+    role: 'Frontend Developer',
     about: 'Passionate about building elegant solutions to complex problems. Experienced in modern web technologies and cloud infrastructure.'
   },
-  skills: ['React', 'TypeScript', 'Node.js', 'Tailwind CSS', 'PostgreSQL', 'AWS'],
+  skills: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
   projects: [
     {
       id: '1',
       title: 'E-Commerce Platform',
       description: 'Built a scalable e-commerce platform with real-time inventory management and payment processing.',
-      link: 'https://github.com/alexjohnson/ecommerce'
+      link: 'https://github.com/johndoe/ecommerce'
     },
     {
       id: '2',
       title: 'Task Management App',
       description: 'Collaborative task management tool with real-time updates and team analytics.',
-      link: 'https://github.com/alexjohnson/taskapp'
+      link: 'https://github.com/johndoe/taskapp'
     }
   ],
   socials: [
-    { platform: 'GitHub', url: 'https://github.com/alexjohnson' },
-    { platform: 'LinkedIn', url: 'https://linkedin.com/in/alexjohnson' },
-    { platform: 'Twitter', url: 'https://twitter.com/alexjohnson' }
+    { platform: 'GitHub', url: 'https://github.com/johndoe' },
+    { platform: 'LinkedIn', url: 'https://linkedin.com/in/johndoe' },
+    { platform: 'Twitter', url: 'https://x.com/johndoe' }
   ]
 };
 

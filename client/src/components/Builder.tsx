@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import type { PortfolioData, Template, Theme, Project, SocialLink } from '../types/portfolio';
+import { Link } from 'react-router';
 
 interface Props {
   data: PortfolioData;
@@ -422,6 +423,15 @@ export const Builder: React.FC<Props> = ({
             }`}
           >
             {isExporting ? '⏳ Exporting...' : '📦 Export Portfolio'}
+          </button>
+        </div>
+
+        {/* Roaster */}
+        <div className='pb-8'>
+          <button className='w-full px-6 py-4 rounded-lg font-bold text-lg text-white transition-all shadow-lg bg-gradient-to-r from-yellow-500 to-red-500 hover:from-yellow-600 hover:to-red-600 transform hover:scale-[1.02]'>
+            <Link to="/roast">
+            Roast My Code!
+            </Link>
           </button>
         </div>
       </div>
