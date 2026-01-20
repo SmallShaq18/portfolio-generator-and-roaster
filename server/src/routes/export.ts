@@ -1,7 +1,7 @@
 // backend/src/routes/export.ts
 
 import { Router } from 'express';
-import { generateZip } from '../services/zipGen';
+import { generateZip } from '../services/zipGen.js';
 
 export const exportRouter = Router();
 
