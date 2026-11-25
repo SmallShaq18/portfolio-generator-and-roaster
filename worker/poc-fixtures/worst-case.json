@@ -1,0 +1,59 @@
+{
+  "data": {
+    "bio": {
+      "name": "Maximilian Alexander von Worthington III",
+      "role": "Principal Distinguished Architect and Chief Technology Officer of Distributed Systems",
+      "about": "Architecting hyper-scale, low-latency, fault-tolerant distributed cloud microservices across multi-region edge networks with extreme concurrency requirements. Expert in systems programming, compiler design, formal verification, zero-trust security architectures, and quantum-resistant cryptography. Leading high-performing engineering organizations through transformative technical paradigms while maintaining absolute operational excellence and sub-millisecond tail latencies."
+    },
+    "skills": [
+      "React", "TypeScript", "Node.js", "Python", "Rust", "Go", "C++", "Docker", "Kubernetes", "AWS",
+      "Cloudflare Workers", "PostgreSQL", "MongoDB", "Redis", "GraphQL", "REST APIs", "CI/CD", "Terraform",
+      "Kafka", "Elasticsearch", "Tailwind CSS", "Next.js", "Vue.js", "Angular", "WebAssembly", "Linux",
+      "Microservices", "Event-Driven Architecture", "Domain-Driven Design", "Chaos Engineering"
+    ],
+    "projects": [
+      {
+        "id": "1",
+        "title": "Enterprise Cloud Mesh Orchestrator",
+        "description": "Distributed service mesh control plane handling 100k requests per second with automatic failover, mutual TLS, and dynamic traffic shaping across global data centers with sub-5ms overhead.",
+        "link": "https://mesh.example.com"
+      },
+      {
+        "id": "2",
+        "title": "Autonomous Code Refactoring Agent",
+        "description": "LLM-powered static analysis and automated refactoring engine that parses ASTs, detects code smells, writes unit tests, and opens pull requests autonomously.",
+        "link": "https://agent.example.com"
+      },
+      {
+        "id": "3",
+        "title": "Real-Time Collaborative IDE",
+        "description": "Browser-based collaborative development environment with operational transformation, WebRTC voice channels, and sandboxed Docker container execution.",
+        "link": "https://ide.example.com"
+      },
+      {
+        "id": "4",
+        "title": "Global CDN Analytics Pipeline",
+        "description": "High-throughput streaming analytics ingestion pipeline processing billions of edge log events per day into columnar data warehouses with sub-second OLAP query response times.",
+        "link": "https://analytics.example.com"
+      },
+      {
+        "id": "5",
+        "title": "Zero-Knowledge Authentication Protocol",
+        "description": "Cryptographic authentication system utilizing zk-SNARKs to verify user credentials without ever transmitting or storing passwords or PII on remote servers.",
+        "link": "https://auth.example.com"
+      }
+    ],
+    "socials": [
+      { "platform": "GitHub", "url": "https://github.com/maximilian" },
+      { "platform": "LinkedIn", "url": "https://linkedin.com/in/maximilian" },
+      { "platform": "Twitter", "url": "https://twitter.com/maximilian" },
+      { "platform": "Mastodon", "url": "https://fosstodon.org/@maximilian" },
+      { "platform": "Substack", "url": "https://maximilian.substack.com" },
+      { "platform": "YouTube", "url": "https://youtube.com/@maximilian" },
+      { "platform": "Discord", "url": "https://discord.gg/maximilian" },
+      { "platform": "Website", "url": "https://maximilian.dev" }
+    ]
+  },
+  "template": "creative",
+  "theme": "dark"
+}

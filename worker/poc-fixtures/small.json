@@ -1,0 +1,26 @@
+{
+  "data": {
+    "bio": {
+      "name": "Alex Smith",
+      "role": "Frontend Developer",
+      "about": "Building clean web interfaces."
+    },
+    "skills": ["React", "TypeScript"],
+    "projects": [
+      {
+        "id": "1",
+        "title": "Portfolio App",
+        "description": "A personal portfolio site.",
+        "link": "https://example.com"
+      }
+    ],
+    "socials": [
+      {
+        "platform": "GitHub",
+        "url": "https://github.com"
+      }
+    ]
+  },
+  "template": "minimal",
+  "theme": "light"
+}

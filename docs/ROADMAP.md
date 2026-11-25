@@ -16,7 +16,7 @@
 - **Outstanding Tasks**: None.
 
 ## Phase 2: Cloudflare PoCs
-- **Status**: In Progress (PoC A Complete)
+- **Status**: In Progress (PoC A & PoC B Complete)
 - **Evidence**: 
   - **PoC A (Hono Health Worker)**: **PASS**.
     - Typecheck (`npm run typecheck`): Passed with 0 errors.
@@ -24,8 +24,15 @@
     - `GET /health` output: `{"status":"ok","timestamp":"2026-11-25T14:33:09.323Z"}`.
     - `GET /notfound` output: `{"error":"Not found"}` (404 status).
     - Global error handler configured without leaking stack traces.
+  - **PoC B (JSZip on Workers)**: **PASS (Local)**.
+    - Tested with small, typical, and worst-case payloads (`worker/poc-fixtures/*.json`).
+    - **Results**:
+      - `small`: 2,712 bytes | Wall time: ~18.28 ms
+      - `typical`: 3,140 bytes | Wall time: ~22.01 ms
+      - `worst-case`: 4,233 bytes | Wall time: ~25.11 ms
+    - Output ZIP buffers successfully validated via `JSZip.loadAsync()` (all expected files present).
+    - *Note on CPU limits*: Local timings are a rough guide. Real CPU limits (e.g. Free plan 10ms CPU limit vs Paid plan) must be checked against current Cloudflare docs and a deployed test.
 - **Outstanding Tasks**:
-  - PoC B: JSZip CPU/size check on Workers runtime.
   - PoC C: Groq API call with secret binding.
   - PoC D: CORS handling.
   - PoC E: Rate limiting binding.
@@ -68,4 +75,4 @@
   - Final review and explicit user approval before running `wrangler deploy`.
 
 ---
-**Exact next action**: Proceed to PoC B (JSZip CPU/size check on Workers runtime).
+**Exact next action**: Proceed to PoC C (Groq API call with secret binding).

@@ -1,0 +1,46 @@
+{
+  "data": {
+    "bio": {
+      "name": "Jordan Doe",
+      "role": "Full Stack Engineer",
+      "about": "Passionate software engineer with 5+ years of experience building scalable web applications, cloud services, and delightful user experiences."
+    },
+    "skills": ["React", "TypeScript", "Node.js", "Express", "Tailwind CSS", "PostgreSQL"],
+    "projects": [
+      {
+        "id": "1",
+        "title": "E-Commerce Platform",
+        "description": "A full-featured e-commerce store with product filtering, cart management, and Stripe checkout integration.",
+        "link": "https://ecommerce.example.com"
+      },
+      {
+        "id": "2",
+        "title": "Task Management Dashboard",
+        "description": "Real-time task board with drag-and-drop support, team collaboration, and activity audit logs.",
+        "link": "https://tasks.example.com"
+      },
+      {
+        "id": "3",
+        "title": "AI Content Generator",
+        "description": "SaaS application utilizing LLM APIs to generate marketing copy and blog posts automatically.",
+        "link": "https://ai.example.com"
+      }
+    ],
+    "socials": [
+      {
+        "platform": "GitHub",
+        "url": "https://github.com/jordandoe"
+      },
+      {
+        "platform": "LinkedIn",
+        "url": "https://linkedin.com/in/jordandoe"
+      },
+      {
+        "platform": "Twitter",
+        "url": "https://twitter.com/jordandoe"
+      }
+    ]
+  },
+  "template": "modern",
+  "theme": "dark"
+}
