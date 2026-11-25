@@ -54,3 +54,4 @@ and apply it from then on. Never silently drop a rule.
 |------|-------------------|------------|-------|--------|
 | 2026-11-25 | Disclose Groq as a third-party processor of user-submitted text | AI Code Roaster feature | Third-party data processing disclosure for AI code analysis | migration audit |
 | 2026-11-25 | Disclose localStorage use in the privacy notice | Client-side state persistence & roast history | Privacy notice disclosure for local storage usage | migration audit |
+| [Date] | Rotate any secret that was ever committed | All API keys and secrets | Groq API key was previously committed in history and rotated by the owner | migration security review |

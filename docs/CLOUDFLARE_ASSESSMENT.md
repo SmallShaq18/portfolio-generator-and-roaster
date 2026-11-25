@@ -12,7 +12,7 @@ Evidence levels used: **documented** (verified in official docs/code), **tested*
 - **Risk & Analysis**:
   - Current Express routes (`server/src/server.ts`, `server/src/routes/export.ts`, `server/src/routes/roast.ts`) can be cleanly mapped to Hono router handlers in Cloudflare Workers.
   - Middleware (`cors`, json parsing) map to Hono's built-in `cors()` middleware and `c.req.json()`.
-  - Request body size limit (currently 10MB in Express) must be handled within Workers request body parsing limits (Workers body size limit is 100MB for custom domains / 50MB standard, well within 10MB).
+  - Request body size limit: **unverified, check current Cloudflare docs**.
 
 ## 2. process.env/dotenv -> Worker Environment Bindings
 - **Status**: Needs change
@@ -27,16 +27,17 @@ Evidence levels used: **documented** (verified in official docs/code), **tested*
 - **Evidence Level**: Assumed
 - **Risk & Analysis**:
   - `jszip` generates ZIP archives in memory.
-  - Workers Free plan has strict CPU time limits (10ms CPU time per request) and memory limits (128 MB). Paid plan offers higher CPU limits (up to 30s wall-clock with CPU bursts).
+  - Workers CPU time and memory limits: **unverified, check current Cloudflare docs**.
   - Heaviest realistic export: Zipping a full multi-file React/Vite project structure with portfolio data, templates, and README.
   - *What must be measured*: CPU execution time and peak memory consumption when generating a ZIP archive under Workers runtime using realistic portfolio JSON payloads. Node `Buffer` usage must be replaced with Web standard `Uint8Array` / `ArrayBuffer`.
+  - **Option B (Alternative for `/api/export`)**: Because the export is stateless and uses no secrets, ZIP generation could run directly in the browser with `JSZip` instead of on the server. This avoids Worker CPU limits entirely (**option B, decide after PoC B**).
 
 ## 4. Groq API Call (Fetch, Timeouts & Fallbacks)
 - **Status**: Compatible
 - **Evidence Level**: Tested (Code inspection)
 - **Risk & Analysis**:
   - The backend uses native `fetch` to call `https://api.groq.com/openai/v1/chat/completions`, which is fully native and compatible with Cloudflare Workers.
-  - Subrequest limit (50 per request) is respected (1 subrequest per roast).
+  - Subrequest limits: **unverified, check current Cloudflare docs**.
   - Timeout handling: Workers fetch requires explicit `AbortController` timeouts since LLM calls can take several seconds. Rule-based fallback (`roastCode`) will execute locally if Groq fails.
 
 ## 5. CORS Configuration
@@ -55,6 +56,7 @@ Evidence levels used: **documented** (verified in official docs/code), **tested*
 - **Risk & Analysis**:
   - Preventing cost spikes (Groq LLM billing and CPU usage on ZIP generation).
   - *Chosen approach*: Use Cloudflare Workers **Rate Limiting binding** or **Durable Objects**.
+  - **Note**: The Rate Limiting binding is a lightweight, per-location abuse limiter, not an exact global counter.
   - **CRITICAL RULE**: Do **NOT** use Workers KV read-modify-write for rate limiting due to eventual consistency and race conditions.
   - Marked as **unresolved** until validated in a PoC.
 
@@ -64,7 +66,7 @@ Evidence levels used: **documented** (verified in official docs/code), **tested*
 - **Risk & Analysis**:
   - Currently, request validation is manual (`if (!data || !template ...)`, `if (!code || typeof code !== 'string')`).
   - *Proposed approach*: Introduce **Zod** for robust schema validation on incoming request bodies for `/api/export` and `/api/roast`.
-  - *Dependency note*: Adding Zod constitutes a new dependency and requires explicit user approval before installation.
+  - *Dependency note*: Adding Zod constitutes a new dependency and requires explicit user approval after PoC passes.
 
 ## 8. Observability & Logging
 - **Status**: Compatible
@@ -75,11 +77,17 @@ Evidence levels used: **documented** (verified in official docs/code), **tested*
 
 ## 9. Free-Tier Limits & Cost Ceilings
 - **Status**: Unverified
-- **Evidence Level**: Assumed (Subject to Cloudflare plan updates)
+- **Evidence Level**: Assumed
 - **Risk & Analysis**:
-  - Cloudflare Workers Free tier: 100,000 requests/day, 10ms CPU time limit per request.
-  - Paid Workers plan ($5/mo): 10 million requests included, 30s CPU time limit, allowing heavier CPU-bound tasks like `jszip`.
-  - Any memory/pricing assumptions from memory are **unverified** and must be verified against current Cloudflare pricing documentation prior to production deployment.
+  - Cloudflare Workers free-tier request quota and CPU/memory limits: **unverified, check current Cloudflare docs**.
+
+| Limit | Value I assumed | Verified value | Source |
+|---|---|---|---|
+| CPU time per request | 10ms (Free) / 30s (Paid) | unverified, check current Cloudflare docs | Unverified |
+| Memory limit | 128 MB | unverified, check current Cloudflare docs | Unverified |
+| Request body size limit | 100MB / 50MB | unverified, check current Cloudflare docs | Unverified |
+| Subrequests per request | 50 | unverified, check current Cloudflare docs | Unverified |
+| Free-tier request quota | 100,000 requests/day | unverified, check current Cloudflare docs | Unverified |
 
 ## 10. Rollback Strategy
 - **Status**: Compatible
@@ -96,5 +104,5 @@ Evidence levels used: **documented** (verified in official docs/code), **tested*
 |---|----------------|---------------|--------------------|
 | 1 | **JSZip CPU & Memory** | Test ZIP generation with realistic payload on Workers runtime. | **Pass**: Completes within Worker CPU/memory limits without throwing OOM or CPU timeout errors.<br>**Fail**: Exceeds CPU limit or throws memory error. |
 | 2 | **Groq API & Fetch Timeout** | Test LLM fetch request from Worker with AbortController timeout and error fallback. | **Pass**: Successfully receives JSON response from Groq within timeout or cleanly triggers rule-based fallback.<br>**Fail**: Unhandled fetch rejection or hanging request. |
-| 3 | **Rate Limiting Binding** | Configure Cloudflare Rate Limiting binding and test threshold blocking on `/api/roast`. | **Pass**: Correctly throttles requests exceeding limit with HTTP 429.<br>**Fail**: Fails to track request rate or race conditions occur. |
+| 3 | **Rate Limiting Binding** | Configure Cloudflare Rate Limiting binding and test threshold behavior on `/api/roast`. | **Pass**: Blocks sustained bursts above the threshold with HTTP 429.<br>**Fail**: Fails to throttle or race conditions occur. |
 | 4 | **CORS & Origin Validation** | Test preflight (`OPTIONS`) and POST requests from Vercel preview/production origins. | **Pass**: Returns correct CORS headers (`Access-Control-Allow-Origin`) for allowed origins only.<br>**Fail**: CORS errors or overly permissive wildcard in production. |
