@@ -16,14 +16,19 @@
 - **Outstanding Tasks**: None.
 
 ## Phase 2: Cloudflare PoCs
-- **Status**: Not started (Unverified)
-- **Evidence**: None.
+- **Status**: In Progress (PoC A Complete)
+- **Evidence**: 
+  - **PoC A (Hono Health Worker)**: **PASS**.
+    - Typecheck (`npm run typecheck`): Passed with 0 errors.
+    - Local dev server (`wrangler dev --local`): Ran offline without authentication/network calls.
+    - `GET /health` output: `{"status":"ok","timestamp":"2026-11-25T14:33:09.323Z"}`.
+    - `GET /notfound` output: `{"error":"Not found"}` (404 status).
+    - Global error handler configured without leaking stack traces.
 - **Outstanding Tasks**:
-  - Hono hello-world Worker setup.
-  - JSZip CPU time & memory check on Workers runtime.
-  - Groq API call test with environment secret bindings.
-  - CORS handling PoC in Worker.
-  - Rate limiting PoC.
+  - PoC B: JSZip CPU/size check on Workers runtime.
+  - PoC C: Groq API call with secret binding.
+  - PoC D: CORS handling.
+  - PoC E: Rate limiting binding.
 
 ## Phase 3: Backend Migration (Sub-stages)
 - **Status**: Not started (Unverified)
@@ -63,4 +68,4 @@
   - Final review and explicit user approval before running `wrangler deploy`.
 
 ---
-**Exact next action**: Begin Phase 2 (Cloudflare PoCs: Hono hello-world, JSZip CPU/size, Groq call with secret, CORS, rate limiting).
+**Exact next action**: Proceed to PoC B (JSZip CPU/size check on Workers runtime).
