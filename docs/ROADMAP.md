@@ -16,7 +16,7 @@
 - **Outstanding Tasks**: None.
 
 ## Phase 2: Cloudflare PoCs
-- **Status**: In Progress (PoC A & PoC B Complete)
+- **Status**: In Progress (PoC A, PoC B & PoC C Complete)
 - **Evidence**: 
   - **PoC A (Hono Health Worker)**: **PASS**.
     - Typecheck (`npm run typecheck`): Passed with 0 errors.
@@ -31,9 +31,13 @@
       - `typical`: 3,140 bytes | Wall time: ~22.01 ms
       - `worst-case`: 4,233 bytes | Wall time: ~25.11 ms
     - Output ZIP buffers successfully validated via `JSZip.loadAsync()` (all expected files present).
-    - *Note on CPU limits*: Local timings are a rough guide. Real CPU limits (e.g. Free plan 10ms CPU limit vs Paid plan) must be checked against current Cloudflare docs and a deployed test.
+  - **PoC C (Groq API Call & Fallback)**: **PASS (Local Unit Tests)**.
+    - Ported Groq call to `worker/src/poc/roast.ts` using `fetch` with `AbortController` (15s timeout).
+    - Implemented robust response validation and graceful fallback to rule-based `roastCode` on errors (429, 500, timeout, malformed JSON, missing API key).
+    - Created `worker/.dev.vars.example` (gitignored `.dev.vars`).
+    - Removed unused `groq` package from `server/package.json`.
+    - Unit tested with Vitest (success, 429, 500, timeout, malformed JSON, missing key) — all 6 tests passed. Live call not tested (`worker/.dev.vars` absent).
 - **Outstanding Tasks**:
-  - PoC C: Groq API call with secret binding.
   - PoC D: CORS handling.
   - PoC E: Rate limiting binding.
 
