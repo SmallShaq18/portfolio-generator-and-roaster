@@ -11,7 +11,9 @@ export interface RoastScore {
 export interface RoastFix {
   title: string;
   description: string;
-  diffSnippet?: string;
+  severity: "low" | "medium" | "high";
+  beforeSnippet?: string;
+  afterSnippet?: string;
 }
 
 export interface RoastIssue {
@@ -62,7 +64,9 @@ export const structuredRoastSchema = z.object({
   fixes: z.array(z.object({
     title: z.string(),
     description: z.string(),
-    diffSnippet: z.string().optional(),
+    severity: z.enum(['low', 'medium', 'high']).optional().default('medium'),
+    beforeSnippet: z.string().optional(),
+    afterSnippet: z.string().optional(),
   })).default([]),
   rewrite: z.string().optional(),
   verdict: z.string().optional(),
@@ -213,7 +217,10 @@ export function roastCode(input: RoastInput): RoastResponse {
   const burns = issues.map(i => i.text);
   const fixes: RoastFix[] = issues.map(i => ({
     title: `Fix ${i.id}`,
-    description: i.text
+    description: `${i.text}. Why this matters: Proper scoping and safety prevent runtime bugs and security vulnerabilities.`,
+    severity: i.severity,
+    beforeSnippet: code.split('\n')[0] || '// code snippet',
+    afterSnippet: (code.split('\n')[0] || '// code snippet').replace('var', 'const').replace('==', '===')
   }));
 
   const verdict = cringeScore > 6
@@ -245,7 +252,8 @@ export function roastCode(input: RoastInput): RoastResponse {
     tone,
     scores,
     burns: burns.length > 0 ? burns : ["Code structure is clean and well-maintained."],
-    fixes: fixes.length > 0 ? fixes : [{ title: "Maintain quality", description: "Keep up the great work!" }],
+    fixes: fixes.length > 0 ? fixes : [{ title: "Maintain quality", description: "Keep up the great work!", severity: "low", beforeSnippet: "// clean code", afterSnippet: "// clean code" }],
+    rewrite: code.replace(/\bvar\b/g, 'const'),
     verdict,
     summary,
     cringeScore,
@@ -289,9 +297,13 @@ You MUST respond ONLY with valid JSON matching this exact schema:
   "fixes": [
     {
       "title": "Fix title",
-      "description": "Detailed fix description"
+      "description": "Detailed fix description including why this matters",
+      "severity": "low|medium|high",
+      "beforeSnippet": "code before fix",
+      "afterSnippet": "code after fix"
     }
   ],
+  "rewrite": "Complete rewritten code snippet",
   "verdict": "Final verdict summary",
   "summary": "Summary text",
   "positives": ["Positive 1"]
@@ -319,7 +331,7 @@ No markdown, no code blocks, ONLY the JSON object.`;
           },
           {
             role: 'user',
-            content: `Language: ${detectedLanguage}${contextNote}\n\nCode:\n\`\`\`${detectedLanguage}\n${input.code}\n\`\`\``
+            content: `Language: ${detectedLanguage}${contextNote}\n\nCode:\n\`\`\`${detectedLanguage}\n${input.code}\n\`\`\`\n\nProvide fixes, severity, before/after snippets, and rewrite in the same JSON response.`
           }
         ],
         temperature: tone === 'sarcastic' ? 1.0 : 0.7,

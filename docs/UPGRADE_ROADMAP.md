@@ -30,11 +30,14 @@
 - **Exact next action**: Proceed to U3 (Fix-it Suggestions Inside the Same Call + Results UI).
 
 ## U3: Fix-it Suggestions Inside the Same Call + Results UI
-- **Status**: Not started (Unverified)
-- **Evidence**: None.
-- **Outstanding Tasks**:
-  - Extend Groq system prompt and response schema to return actionable fix-it suggestions in the same API call, and update results UI.
-- **Exact next action**: Implement fix-it suggestions and results UI.
+- **Status**: Complete
+- **Evidence**:
+  - Extended Zod schema and Groq system prompt in Worker (`worker/src/services/roastService.ts`) to return prioritized fixes with severity (`low`, `medium`, `high`), before/after snippets, and a full rewritten code snippet within the single API call.
+  - Implemented results UI in `client/src/components/Roaster.tsx` with severity badges, before/after code snippet comparison, copy buttons with screen-reader `aria-live` announcements, and collapsible "why this matters" explanations.
+  - Ensured all rendered model text is safely escaped (no `dangerouslySetInnerHTML`).
+  - Added comprehensive Vitest tests (`worker/src/tests/roast-u3.test.ts`) covering single-call fix delivery and hostile string escaping (`<script>`, HTML, markdown).
+- **Outstanding Tasks**: None.
+- **Exact next action**: Proceed to U4 (Roast Card as PNG Client-side).
 
 ## U4: Roast Card as PNG (Client-side)
 - **Status**: Not started (Unverified)

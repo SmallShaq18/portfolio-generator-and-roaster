@@ -11,7 +11,9 @@ interface RoastScore {
 interface RoastFix {
   title: string;
   description: string;
-  diffSnippet?: string;
+  severity: "low" | "medium" | "high";
+  beforeSnippet?: string;
+  afterSnippet?: string;
 }
 
 interface RoastIssue {
@@ -56,6 +58,8 @@ export const CodeRoaster: React.FC = () => {
   const [history, setHistory] = useState<RoastHistory[]>([]);
   const [showHistory, setShowHistory] = useState(false);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+  const [copiedSnippetKey, setCopiedSnippetKey] = useState<string | null>(null);
+  const [ariaLiveMsg, setAriaLiveMsg] = useState('');
 
   // Expose turnstile callback globally for widget
   useEffect(() => {
@@ -154,6 +158,16 @@ ${roastData.verdict || roastData.summary}
     }
   };
 
+  const copySnippet = (snippet: string, key: string) => {
+    navigator.clipboard.writeText(snippet);
+    setCopiedSnippetKey(key);
+    setAriaLiveMsg(`Copied fix snippet to clipboard`);
+    setTimeout(() => {
+      setCopiedSnippetKey(null);
+      setAriaLiveMsg('');
+    }, 2000);
+  };
+
   const handleClearHistory = () => {
     if (window.confirm("Are you sure you want to clear your roast history?")) {
       localStorage.removeItem('roast_history');
@@ -168,8 +182,24 @@ ${roastData.verdict || roastData.summary}
     return "Critical (Major Issues)";
   };
 
+  const getSeverityBadge = (severity: "low" | "medium" | "high") => {
+    switch (severity) {
+      case "high":
+        return <span className="px-2 py-0.5 text-xs font-bold bg-red-900/60 text-red-300 border border-red-700 rounded">High Severity</span>;
+      case "medium":
+        return <span className="px-2 py-0.5 text-xs font-bold bg-yellow-900/60 text-yellow-300 border border-yellow-700 rounded">Medium Severity</span>;
+      default:
+        return <span className="px-2 py-0.5 text-xs font-bold bg-blue-900/60 text-blue-300 border border-blue-700 rounded">Low Severity</span>;
+    }
+  };
+
   return (
     <div className="min-h-screen bg-black text-white">
+      {/* Screen reader live announcement region */}
+      <div className="sr-only" aria-live="polite">
+        {ariaLiveMsg}
+      </div>
+
       <div className="max-w-5xl mx-auto px-6 py-12">
 
         {/* Header */}
@@ -362,17 +392,71 @@ ${roastData.verdict || roastData.summary}
               </div>
             )}
 
-            {/* Fixes */}
+            {/* Actionable Fixes with Severity, Before/After & Collapsible "Why this matters" */}
             {roast.fixes && roast.fixes.length > 0 && (
               <div>
-                <h4 className="text-lg font-bold mb-3">Actionable Fixes 🛠️</h4>
-                <div className="space-y-3">
+                <h4 className="text-lg font-bold mb-4">Prioritized Fixes 🛠️</h4>
+                <div className="space-y-4">
                   {roast.fixes.map((fix, i) => (
-                    <div key={i} className="border border-gray-800 rounded-lg p-4 bg-zinc-950">
-                      <h5 className="font-bold text-sm text-yellow-400 mb-1">{fix.title}</h5>
-                      <p className="text-gray-300 text-sm">{fix.description}</p>
+                    <div key={i} className="border border-gray-800 rounded-lg p-5 bg-zinc-950 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h5 className="font-bold text-base text-yellow-400">{fix.title}</h5>
+                        {getSeverityBadge(fix.severity || 'medium')}
+                      </div>
+
+                      {/* Collapsible Why This Matters */}
+                      <details className="text-sm text-gray-300 bg-zinc-900/60 p-3 rounded border border-gray-800">
+                        <summary className="font-semibold cursor-pointer text-blue-400 hover:text-blue-300 focus:outline-none focus:ring-1 focus:ring-blue-500">
+                          Why this matters
+                        </summary>
+                        <p className="mt-2 text-gray-300 leading-relaxed">{fix.description}</p>
+                      </details>
+
+                      {/* Before / After Snippets */}
+                      {(fix.beforeSnippet || fix.afterSnippet) && (
+                        <div className="grid md:grid-cols-2 gap-3 pt-2">
+                          {fix.beforeSnippet && (
+                            <div className="bg-zinc-900 border border-red-900/40 rounded p-3">
+                              <div className="text-xs font-semibold text-red-400 mb-1">Before:</div>
+                              <pre className="font-mono text-xs text-gray-300 overflow-x-auto"><code>{fix.beforeSnippet}</code></pre>
+                            </div>
+                          )}
+                          {fix.afterSnippet && (
+                            <div className="bg-zinc-900 border border-green-900/40 rounded p-3 relative group">
+                              <div className="flex items-center justify-between mb-1">
+                                <span className="text-xs font-semibold text-green-400">After:</span>
+                                <button
+                                  onClick={() => copySnippet(fix.afterSnippet || '', `fix-${i}`)}
+                                  className="text-xs bg-zinc-800 hover:bg-zinc-700 text-gray-300 px-2 py-0.5 rounded transition focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                >
+                                  {copiedSnippetKey === `fix-${i}` ? "Copied! ✓" : "Copy snippet"}
+                                </button>
+                              </div>
+                              <pre className="font-mono text-xs text-gray-300 overflow-x-auto"><code>{fix.afterSnippet}</code></pre>
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   ))}
+                </div>
+              </div>
+            )}
+
+            {/* Full Rewritten Code Snippet */}
+            {roast.rewrite && (
+              <div>
+                <div className="flex items-center justify-between mb-3">
+                  <h4 className="text-lg font-bold">Suggested Rewritten Code 🚀</h4>
+                  <button
+                    onClick={() => copySnippet(roast.rewrite || '', 'rewrite')}
+                    className="text-xs bg-zinc-800 hover:bg-zinc-700 text-gray-300 px-3 py-1 rounded transition focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    {copiedSnippetKey === 'rewrite' ? "Copied! ✓" : "Copy full rewrite"}
+                  </button>
+                </div>
+                <div className="bg-zinc-950 border border-gray-800 rounded-lg p-4 overflow-x-auto">
+                  <pre className="font-mono text-sm text-gray-200"><code>{roast.rewrite}</code></pre>
                 </div>
               </div>
             )}
