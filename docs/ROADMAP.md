@@ -37,9 +37,14 @@
     - Created `worker/.dev.vars.example` (gitignored `.dev.vars`).
     - Removed unused `groq` package from `server/package.json`.
     - Unit tested with Vitest (success, 429, 500, timeout, malformed JSON, missing key) — all 6 tests passed. Live call not tested (`worker/.dev.vars` absent).
+  - **PoC D & E (CORS, Rate Limiting & Body Size Guard)**: **PASS (Local Unit Tests)**.
+    - Configured Rate Limiting binding in `wrangler.toml` (`[[unsafe.bindings]]` type = "ratelimit").
+    - Implemented Hono middleware for rate limiting (keyed by `CF-Connecting-IP`, 10/min for roast, 5/min for export), returning 429 with `Retry-After`. Live binding behaviour unverified until deployed.
+    - Implemented CORS middleware supporting exact matches (`ALLOWED_ORIGINS`) and Vercel preview regex pattern, handling OPTIONS preflight, `Vary: Origin`, and rejecting unknown origins with 403.
+    - Implemented Body Size Guard middleware rejecting payloads over 10MB with 413.
+    - Unit tested with Vitest (allowed origin, disallowed origin, preflight, 429 rate limit, 413 payload size) — all 15 tests passed.
 - **Outstanding Tasks**:
-  - PoC D: CORS handling.
-  - PoC E: Rate limiting binding.
+  - Phase 3 Backend Migration and Phase 4 Frontend Wiring.
 
 ## Phase 3: Backend Migration (Sub-stages)
 - **Status**: Not started (Unverified)
