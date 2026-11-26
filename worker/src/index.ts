@@ -19,6 +19,16 @@ const app = new Hono<{ Bindings: Bindings }>();
 app.use('*', corsMiddleware());
 app.use('*', bodyLimitMiddleware());
 
+// Root endpoint
+app.get('/', (c) => {
+  return c.json({
+    name: 'Portfolio Roaster API (Cloudflare Worker)',
+    status: 'online',
+    endpoints: ['/health', '/api/roast', '/api/export'],
+    timestamp: new Date().toISOString()
+  });
+});
+
 // Health check endpoint
 app.get('/health', (c) => {
   return c.json({ status: 'ok', timestamp: new Date().toISOString() });
