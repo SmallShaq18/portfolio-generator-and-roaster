@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { roastRouter } from './routes/roast';
+import { exportRouter } from './routes/export';
 import { corsMiddleware } from './middleware/cors';
 import { bodyLimitMiddleware } from './middleware/bodyLimit';
 import { notFoundHandler, errorHandler } from './middleware/errors';
@@ -25,6 +26,7 @@ app.get('/health', (c) => {
 
 // Mount production routes
 app.route('/api/roast', roastRouter);
+app.route('/api/export', exportRouter);
 
 // 404 & Error handlers
 app.notFound(notFoundHandler);

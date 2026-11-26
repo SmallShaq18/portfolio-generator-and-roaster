@@ -47,14 +47,15 @@
   - Phase 3 Backend Migration and Phase 4 Frontend Wiring.
 
 ## Phase 3: Backend Migration (Sub-stages)
-- **Status**: In Progress (Sub-stages 3a & 3b Complete)
+- **Status**: Complete (Sub-stages 3a, 3b & 3c Complete)
 - **Evidence**:
-  - Promoted code into production structure (`worker/src/index.ts`, `worker/src/routes/roast.ts`, `worker/src/services/roastService.ts`, `worker/src/middleware/{cors,rateLimit,bodyLimit,errors}.ts`).
+  - Promoted code into production structure (`worker/src/index.ts`, `worker/src/routes/{roast,export}.ts`, `worker/src/services/{roastService,zipService}.ts`, `worker/src/middleware/{cors,rateLimit,bodyLimit,errors}.ts`).
   - **Sub-stage 3a (Health Check)**: `GET /health` implemented and verified returning `{"status":"ok"}`.
-  - **Sub-stage 3b (Roast Endpoint)**: `POST /api/roast` implemented with Zod request validation (matching Express error messages and 50,000 char limit), Groq AI integration with AbortController timeout, rule-based fallback, and secure structured logging (logging status, duration, route only — never code, bodies, or secrets).
-  - Parity tests (`worker/src/tests/parity.test.ts`) and typecheck passed successfully (all tests passed, 0 errors).
+  - **Sub-stage 3b (Roast Endpoint)**: `POST /api/roast` implemented with Zod request validation, Groq AI integration with AbortController timeout, rule-based fallback, and secure structured logging.
+  - **Sub-stage 3c (Export Endpoint)**: `POST /api/export` ported to Worker using JSZip with Zod validation, rate limiting (5/min), and size limits, generating ZIP archives (`application/zip`).
+  - Parity tests (`worker/src/tests/parity.test.ts`, `worker/src/tests/export-parity.test.ts`) and typecheck passed successfully (all tests passed, 0 errors).
 - **Outstanding Tasks**:
-  - Sub-stage 3c: Export endpoint (if server-side export is chosen; currently recommended Option B client-side export).
+  - None for Phase 3. Proceed to Phase 4 (Frontend Wiring).
 
 ## Phase 4: Frontend Wiring
 - **Status**: Not started (Unverified)
