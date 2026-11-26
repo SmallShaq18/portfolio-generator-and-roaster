@@ -2,6 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router';
 import { API_URL, getFriendlyErrorMessage } from '../utils/api';
 
+interface RoastScore {
+  overall: number;
+  readability: number;
+  security: number;
+}
+
+interface RoastFix {
+  title: string;
+  description: string;
+  diffSnippet?: string;
+}
+
 interface RoastIssue {
   id: string;
   severity: "low" | "medium" | "high";
@@ -9,6 +21,12 @@ interface RoastIssue {
 }
 
 interface RoastResponse {
+  tone: "professional" | "sarcastic" | "pirate" | "poet";
+  scores: RoastScore;
+  burns: string[];
+  fixes: RoastFix[];
+  rewrite?: string;
+  verdict: string;
   summary: string;
   cringeScore: number;
   positives: string[];
@@ -30,9 +48,8 @@ export const CodeRoaster: React.FC = () => {
   const [code, setCode] = useState('');
   const [language, setLanguage] = useState('');
   const [context, setContext] = useState('');
-  const [mode, setMode] = useState<'normal' | 'meme'>('normal');
-  const [intensity, setIntensity] = useState<'polite' | 'medium' | 'savage'>('medium');
-  const [turnstileToken, setTurnstileToken] = useState('test-token');
+  const [tone, setTone] = useState<"professional" | "sarcastic" | "pirate" | "poet">('professional');
+  const [turnstileToken] = useState('test-token');
   const [roast, setRoast] = useState<RoastResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
@@ -42,7 +59,11 @@ export const CodeRoaster: React.FC = () => {
 
   // Expose turnstile callback globally for widget
   useEffect(() => {
-    (window as Window & { setTurnstileToken?: (token: string) => void }).setTurnstileToken = (token: string) => setTurnstileToken(token);
+    (window as Window & { setTurnstileToken?: (token: string) => void }).setTurnstileToken = (token: string) => {
+      if (token) {
+        // Token captured
+      }
+    };
   }, []);
 
   // Load history from localStorage
@@ -82,8 +103,7 @@ export const CodeRoaster: React.FC = () => {
           code,
           language: language || undefined,
           context: context || undefined,
-          mode,
-          intensity,
+          tone,
           turnstileToken
         }),
       });
@@ -121,10 +141,10 @@ export const CodeRoaster: React.FC = () => {
 
     const text = `I asked an AI to roast my code 😭
 
-Cringe score: ${roastData.cringeScore}/10
-${roastData.summary}
+Overall score: ${roastData.scores?.overall || 5}/10
+${roastData.verdict || roastData.summary}
 
-"${roastData.issues[0]?.text}"`;
+"${roastData.burns?.[0] || roastData.issues?.[0]?.text || ''}"`;
 
     navigator.clipboard.writeText(text);
 
@@ -139,6 +159,13 @@ ${roastData.summary}
       localStorage.removeItem('roast_history');
       setHistory([]);
     }
+  };
+
+  const getScoreText = (val: number) => {
+    if (val >= 8) return "Excellent (Secure & Clean)";
+    if (val >= 6) return "Good (Minor Improvements)";
+    if (val >= 4) return "Fair (Needs Refactoring)";
+    return "Critical (Major Issues)";
   };
 
   return (
@@ -168,32 +195,30 @@ ${roastData.summary}
           </div>
         </div>
 
-        {/* Settings */}
-        <div className="flex flex-wrap gap-4 items-center mb-6">
-          <div className="flex items-center gap-2">
-            <label htmlFor="intensity-select" className="text-sm text-gray-400">Intensity:</label>
-            <select
-              id="intensity-select"
-              value={intensity}
-              onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setIntensity(e.target.value as 'polite' | 'medium' | 'savage')}
-              className="bg-zinc-900 border border-gray-800 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option value="polite">Polite</option>
-              <option value="medium">Medium</option>
-              <option value="savage">Savage</option>
-            </select>
+        {/* Tone Selector (Accessible Radio Group) */}
+        <fieldset className="mb-8 border border-gray-800 rounded-lg p-4 bg-zinc-950">
+          <legend className="text-sm font-bold text-gray-300 mb-3">Select Review Tone:</legend>
+          <div className="flex flex-wrap gap-6" role="radiogroup" aria-label="Review Tone">
+            {[
+              { id: 'professional', label: 'Professional 👔' },
+              { id: 'sarcastic', label: 'Sarcastic 🔥' },
+              { id: 'pirate', label: 'Pirate 🏴‍☠️' },
+              { id: 'poet', label: 'Poet ✒️' }
+            ].map((t) => (
+              <label key={t.id} className="flex items-center gap-2 cursor-pointer text-sm text-gray-300 hover:text-white">
+                <input
+                  type="radio"
+                  name="review-tone"
+                  value={t.id}
+                  checked={tone === t.id}
+                  onChange={() => setTone(t.id as "professional" | "sarcastic" | "pirate" | "poet")}
+                  className="w-4 h-4 text-blue-600 focus:ring-blue-500"
+                />
+                <span>{t.label}</span>
+              </label>
+            ))}
           </div>
-
-          <label className="flex items-center gap-2 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={mode === "meme"}
-              onChange={(e) => setMode(e.target.checked ? "meme" : "normal")}
-              className="w-4 h-4 focus:ring-2 focus:ring-blue-500"
-            />
-            <span className="text-sm">Meme mode 🤡</span>
-          </label>
-        </div>
+        </fieldset>
 
         {/* Input Form */}
         <div className="space-y-4 mb-8">
@@ -284,18 +309,73 @@ ${roastData.summary}
 
         {/* Result */}
         {roast && !isLoading && (
-          <div className="space-y-6 border-t border-gray-900 pt-8">
-            {/* Summary */}
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-2xl font-bold">Roast Summary</h3>
-                <div className="text-3xl font-black">{roast.cringeScore}/10</div>
+          <div className="space-y-8 border-t border-gray-900 pt-8">
+            {/* Scores & Verdict */}
+            <div className="bg-zinc-950 border border-gray-800 rounded-lg p-6 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <span className="text-xs uppercase tracking-wider text-gray-500 font-semibold">Tone: {roast.tone}</span>
+                  <h3 className="text-2xl font-bold mt-1">Roast Verdict</h3>
+                </div>
+                <div className="text-right">
+                  <div className="text-3xl font-black">{roast.scores?.overall || roast.cringeScore}/10</div>
+                  <div className="text-xs text-gray-400 font-medium">{getScoreText(roast.scores?.overall || 5)}</div>
+                </div>
               </div>
-              <p className="text-gray-300 text-lg mb-2">{roast.summary}</p>
-              {roast.detectedLanguage && (
-                <p className="text-sm text-gray-500">Language: {roast.detectedLanguage}</p>
+
+              <p className="text-gray-200 text-lg leading-relaxed">{roast.verdict || roast.summary}</p>
+
+              {/* Sub-scores with text values */}
+              {roast.scores && (
+                <div className="grid md:grid-cols-3 gap-4 pt-4 border-t border-gray-900">
+                  <div className="bg-zinc-900 p-3 rounded">
+                    <div className="text-xs text-gray-400">Overall</div>
+                    <div className="text-lg font-bold">{roast.scores.overall}/10</div>
+                    <div className="text-xs text-gray-500">{getScoreText(roast.scores.overall)}</div>
+                  </div>
+                  <div className="bg-zinc-900 p-3 rounded">
+                    <div className="text-xs text-gray-400">Readability</div>
+                    <div className="text-lg font-bold">{roast.scores.readability}/10</div>
+                    <div className="text-xs text-gray-500">{getScoreText(roast.scores.readability)}</div>
+                  </div>
+                  <div className="bg-zinc-900 p-3 rounded">
+                    <div className="text-xs text-gray-400">Security</div>
+                    <div className="text-lg font-bold">{roast.scores.security}/10</div>
+                    <div className="text-xs text-gray-500">{getScoreText(roast.scores.security)}</div>
+                  </div>
+                </div>
               )}
             </div>
+
+            {/* Burns */}
+            {roast.burns && roast.burns.length > 0 && (
+              <div>
+                <h4 className="text-lg font-bold mb-3">Key Burns & Observations 🔥</h4>
+                <ul className="space-y-2">
+                  {roast.burns.map((burn, i) => (
+                    <li key={i} className="flex items-start gap-2 text-gray-300">
+                      <span className="text-red-500 mt-0.5">×</span>
+                      <span>{burn}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Fixes */}
+            {roast.fixes && roast.fixes.length > 0 && (
+              <div>
+                <h4 className="text-lg font-bold mb-3">Actionable Fixes 🛠️</h4>
+                <div className="space-y-3">
+                  {roast.fixes.map((fix, i) => (
+                    <div key={i} className="border border-gray-800 rounded-lg p-4 bg-zinc-950">
+                      <h5 className="font-bold text-sm text-yellow-400 mb-1">{fix.title}</h5>
+                      <p className="text-gray-300 text-sm">{fix.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Code Highlighting */}
             {code && (
@@ -304,8 +384,8 @@ ${roastData.summary}
                 <div className="bg-zinc-950 border border-gray-800 rounded-lg p-4 overflow-x-auto">
                   <pre className="font-mono text-sm">
                     {code.split("\n").map((line, idx) => {
-                      const hasIssue = roast.issues.some((issue) =>
-                        issue.text && line.toLowerCase().includes(issue.text.toLowerCase().split(' ')[0])
+                      const hasIssue = roast.burns?.some((burn) =>
+                        burn && line.toLowerCase().includes(burn.toLowerCase().split(' ')[0])
                       );
 
                       return (
@@ -319,51 +399,6 @@ ${roastData.summary}
                     })}
                   </pre>
                 </div>
-              </div>
-            )}
-
-            {/* Positives */}
-            {roast.positives.length > 0 && (
-              <div>
-                <h4 className="text-lg font-bold mb-3">What You Did Well</h4>
-                <ul className="space-y-2">
-                  {roast.positives.map((positive, i) => (
-                    <li key={i} className="flex items-start gap-2 text-gray-300">
-                      <span className="text-green-500 mt-0.5">✓</span>
-                      <span>{positive}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Issues */}
-            {roast.issues.length > 0 && (
-              <div>
-                <h4 className="text-lg font-bold mb-3">What's Messy</h4>
-                <ul className="space-y-2">
-                  {roast.issues.map((issue) => (
-                    <li key={issue.id} className="flex items-start gap-2 text-gray-300">
-                      <span className="text-red-500 mt-0.5">×</span>
-                      <span>{issue.text}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Priorities */}
-            {roast.priorities.length > 0 && (
-              <div>
-                <h4 className="text-lg font-bold mb-3">Fix First</h4>
-                <ul className="space-y-2">
-                  {roast.priorities.map((priority, i) => (
-                    <li key={i} className="flex items-start gap-2 text-gray-300">
-                      <span className="text-yellow-500 mt-0.5">→</span>
-                      <span>{priority}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
             )}
           </div>
@@ -383,15 +418,15 @@ ${roastData.summary}
                   className="border border-gray-800 rounded-lg p-5 bg-zinc-950"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-sm text-gray-500">Roast</span>
-                    <span className="text-2xl font-black">{item.response.cringeScore}/10</span>
+                    <span className="text-sm text-gray-500">Tone: {item.response.tone || 'professional'}</span>
+                    <span className="text-2xl font-black">{item.response.scores?.overall || item.response.cringeScore}/10</span>
                   </div>
 
-                  <p className="text-gray-300 text-sm mb-3">{item.response.summary}</p>
+                  <p className="text-gray-300 text-sm mb-3">{item.response.verdict || item.response.summary}</p>
 
-                  {item.response.issues[0] && (
+                  {item.response.burns?.[0] && (
                     <div className="bg-gray-900 rounded p-3 text-sm text-gray-400 italic mb-3">
-                      "{item.response.issues[0].text}"
+                      "{item.response.burns[0]}"
                     </div>
                   )}
 

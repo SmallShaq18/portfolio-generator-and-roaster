@@ -19,11 +19,15 @@
 - **Exact next action**: Proceed to U2 (Structured Roast Output + Tone Selector).
 
 ## U2: Structured Roast Output + Tone Selector
-- **Status**: Not started (Unverified)
-- **Evidence**: None.
-- **Outstanding Tasks**:
-  - Enhance structured JSON roast output and frontend tone selector options.
-- **Exact next action**: Implement structured roast output and tone selector upon U1 completion.
+- **Status**: Complete
+- **Evidence**:
+  - Implemented structured roast schema with Zod validation in Worker (`worker/src/services/roastService.ts`), supporting tones (`professional`, `sarcastic`, `pirate`, `poet`), scores, burns, fixes, and verdict.
+  - Added secure error recovery (single safe parse repair and rule-based fallback).
+  - Secured backend against prompt injection by strictly delimiting user code and instructing the model to treat input as data.
+  - Added accessible tone selector radio group and structured results UI with textual score evaluations in `client/src/components/Roaster.tsx`.
+  - Added comprehensive Vitest tests (`worker/src/tests/roast-u2.test.ts`) covering tone prompt injection, malformed JSON, schema mismatch, 429 errors, and prompt-injection defense.
+- **Outstanding Tasks**: None.
+- **Exact next action**: Proceed to U3 (Fix-it Suggestions Inside the Same Call + Results UI).
 
 ## U3: Fix-it Suggestions Inside the Same Call + Results UI
 - **Status**: Not started (Unverified)

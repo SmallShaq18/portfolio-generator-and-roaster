@@ -49,6 +49,7 @@ describe('Production Worker Parity & Integration Tests', () => {
     const mockAIResponse = {
       summary: 'Parity test summary',
       cringeScore: 3,
+      scores: { overall: 8, readability: 8, security: 8 },
       positives: ['Clean structure'],
       issues: [],
       priorities: ['None']

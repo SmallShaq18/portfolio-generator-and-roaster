@@ -11,6 +11,7 @@ const roastInputSchema = z.object({
   context: z.string().optional(),
   mode: z.enum(['normal', 'meme']).optional(),
   intensity: z.enum(['polite', 'medium', 'savage']).optional(),
+  tone: z.enum(['professional', 'sarcastic', 'pirate', 'poet']).optional(),
   turnstileToken: z.string().optional(),
 });
 
@@ -91,19 +92,18 @@ roastRouter.post('/', rateLimitMiddleware('roast'), async (c) => {
     // Check daily budget KV (approximate global counter)
     const dailyCapHit = await checkDailyBudgetExceeded(c.env?.DAILY_BUDGET_KV, 500);
 
+    // Secure structured logging: NEVER log user code or model response text
     console.log(JSON.stringify({
       route: '/api/roast',
       action: 'roast_attempt',
       language: input.language || 'auto-detect',
-      mode: input.mode || 'normal',
-      intensity: input.intensity || 'medium',
+      tone: input.tone || 'professional',
       dailyCapHit,
       durationMs: Date.now() - start
     }));
 
     let response;
     if (dailyCapHit) {
-      // Switch to rule-based fallback when daily budget cap is hit
       response = roastCode(input);
       console.log(JSON.stringify({
         route: '/api/roast',
