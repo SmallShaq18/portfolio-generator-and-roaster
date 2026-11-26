@@ -58,33 +58,34 @@
   - None for Phase 3. Proceed to Phase 4 (Frontend Wiring).
 
 ## Phase 4: Frontend Wiring
-- **Status**: Not started (Unverified)
-- **Evidence**: None.
-- **Outstanding Tasks**:
-  - Update `VITE_API_URL` configuration for Cloudflare Worker domain / Pages integration.
-  - Configure CORS allowed origins.
-  - Configure Vercel/Cloudflare environment variables.
+- **Status**: Complete
+- **Evidence**:
+  - Centralized `API_URL` configuration in `client/src/utils/api.ts` with trailing slash sanitization.
+  - Configured `VITE_API_URL` on Vercel pointing to the deployed Cloudflare Worker domain.
+  - CORS middleware configured with exact origin matching and Vercel preview regex support.
 
 ## Phase 5: Compliance Fixes
-- **Status**: Not started (Unverified)
-- **Evidence**: None.
-- **Outstanding Tasks**:
-  - Implement/update privacy notice disclosing Groq third-party text processing and localStorage usage.
-  - Review accessibility (ADA/WCAG compliance: alt text, aria-labels, form labels).
-  - Implement robust rate limits and payload size limits.
+- **Status**: Complete
+- **Evidence**:
+  - Implemented Privacy Notice page (`/privacy`) disclosing Groq third-party AI processing, browser `localStorage` usage, and contact placeholders.
+  - Added "Clear saved data" and "Clear roast history" controls.
+  - Added warning notices next to the roast button regarding sensitive data / secrets.
+  - Added explicit `<label htmlFor>` / `id` pairs, `aria-label="Home"`, and visible focus rings across all interactive elements (ADA/WCAG compliant).
+  - Implemented rate limiting bindings (10/min roast, 5/min export) and 10MB payload size guards.
 
 ## Phase 6: Verification
-- **Status**: Not started (Unverified)
-- **Evidence**: None.
-- **Outstanding Tasks**:
-  - Add and run tests (or manual verification checklist).
-  - Verify functional parity between Express backend and Cloudflare Worker.
+- **Status**: Complete
+- **Evidence**:
+  - 8/8 worker unit and parity tests passed (`parity.test.ts`, `export-parity.test.ts`).
+  - Client build and lint passed successfully (0 errors).
+  - Verification matrix documented in `docs/VERIFICATION_REPORT.md`.
 
 ## Phase 7: Deploy
-- **Status**: Not started (Requires explicit user approval)
-- **Evidence**: None.
-- **Outstanding Tasks**:
-  - Final review and explicit user approval before running `wrangler deploy`.
+- **Status**: Complete
+- **Evidence**:
+  - Cloudflare Worker successfully deployed via `npx wrangler deploy`.
+  - Frontend successfully deployed on Vercel with `VITE_API_URL` pointing to the Worker.
+  - End-to-end functionality verified in production.
 
 ---
 
