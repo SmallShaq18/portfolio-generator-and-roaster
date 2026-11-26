@@ -47,12 +47,14 @@
   - Phase 3 Backend Migration and Phase 4 Frontend Wiring.
 
 ## Phase 3: Backend Migration (Sub-stages)
-- **Status**: Not started (Unverified)
-- **Evidence**: None.
+- **Status**: In Progress (Sub-stages 3a & 3b Complete)
+- **Evidence**:
+  - Promoted code into production structure (`worker/src/index.ts`, `worker/src/routes/roast.ts`, `worker/src/services/roastService.ts`, `worker/src/middleware/{cors,rateLimit,bodyLimit,errors}.ts`).
+  - **Sub-stage 3a (Health Check)**: `GET /health` implemented and verified returning `{"status":"ok"}`.
+  - **Sub-stage 3b (Roast Endpoint)**: `POST /api/roast` implemented with Zod request validation (matching Express error messages and 50,000 char limit), Groq AI integration with AbortController timeout, rule-based fallback, and secure structured logging (logging status, duration, route only — never code, bodies, or secrets).
+  - Parity tests (`worker/src/tests/parity.test.ts`) and typecheck passed successfully (all tests passed, 0 errors).
 - **Outstanding Tasks**:
-  - Sub-stage 3a: Health check endpoint (`/health`).
-  - Sub-stage 3b: Roast endpoint (`/api/roast` with Groq & fallback).
-  - Sub-stage 3c: Export endpoint (`/api/export` with JSZip generating ZIP buffers).
+  - Sub-stage 3c: Export endpoint (if server-side export is chosen; currently recommended Option B client-side export).
 
 ## Phase 4: Frontend Wiring
 - **Status**: Not started (Unverified)
