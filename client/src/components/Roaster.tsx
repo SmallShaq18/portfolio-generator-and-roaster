@@ -168,6 +168,87 @@ ${roastData.verdict || roastData.summary}
     }, 2000);
   };
 
+  const handleDownloadCard = () => {
+    if (!roast) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 630;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Background
+    ctx.fillStyle = '#09090b';
+    ctx.fillRect(0, 0, 1200, 630);
+
+    // Border
+    ctx.strokeStyle = '#27272a';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(20, 20, 1160, 590);
+
+    // Header / App Title
+    ctx.fillStyle = '#a1a1aa';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.fillText('PORTFOLIO ROASTER — AI CODE REVIEW', 60, 80);
+
+    // Tone Badge
+    ctx.fillStyle = '#27272a';
+    ctx.fillRect(1000, 55, 140, 40);
+    ctx.fillStyle = '#f43f5e';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.fillText(`TONE: ${(roast.tone || 'professional').toUpperCase()}`, 1015, 80);
+
+    // Score
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 72px sans-serif';
+    ctx.fillText(`${roast.scores?.overall || roast.cringeScore}/10`, 60, 180);
+    ctx.fillStyle = '#71717a';
+    ctx.font = '20px sans-serif';
+    ctx.fillText('OVERALL SCORE', 60, 215);
+
+    // Verdict / Summary
+    ctx.fillStyle = '#e4e4e7';
+    ctx.font = 'bold 26px sans-serif';
+    wrapText(ctx, roast.verdict || roast.summary || '', 60, 290, 1080, 38);
+
+    // Best Burn
+    const bestBurn = roast.burns?.[0] || roast.issues?.[0]?.text || 'Clean code overall.';
+    ctx.fillStyle = '#27272a';
+    ctx.fillRect(60, 430, 1080, 130);
+
+    ctx.fillStyle = '#f87171';
+    ctx.font = 'bold 18px sans-serif';
+    ctx.fillText('🔥 TOP BURN / OBSERVATION:', 90, 470);
+
+    ctx.fillStyle = '#fca5a5';
+    ctx.font = '18px sans-serif';
+    wrapText(ctx, `"${bestBurn}"`, 90, 505, 1020, 26);
+
+    // Trigger download
+    const link = document.createElement('a');
+    link.download = 'code-roast-card.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    setAriaLiveMsg('Downloaded roast card image successfully');
+  };
+
+  function wrapText(context: CanvasRenderingContext2D, text: string, x: number, y: number, maxWidth: number, lineHeight: number) {
+    const words = text.split(' ');
+    let line = '';
+    for (let n = 0; n < words.length; n++) {
+      const testLine = line + words[n] + ' ';
+      const metrics = context.measureText(testLine);
+      const testWidth = metrics.width;
+      if (testWidth > maxWidth && n > 0) {
+        context.fillText(line, x, y);
+        line = words[n] + ' ';
+        y += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    context.fillText(line, x, y);
+  }
+
   const handleClearHistory = () => {
     if (window.confirm("Are you sure you want to clear your roast history?")) {
       localStorage.removeItem('roast_history');
@@ -347,11 +428,25 @@ ${roastData.verdict || roastData.summary}
                   <span className="text-xs uppercase tracking-wider text-gray-500 font-semibold">Tone: {roast.tone}</span>
                   <h3 className="text-2xl font-bold mt-1">Roast Verdict</h3>
                 </div>
-                <div className="text-right">
-                  <div className="text-3xl font-black">{roast.scores?.overall || roast.cringeScore}/10</div>
-                  <div className="text-xs text-gray-400 font-medium">{getScoreText(roast.scores?.overall || 5)}</div>
+                <div className="flex items-center gap-4">
+                  <div className="text-right">
+                    <div className="text-3xl font-black">{roast.scores?.overall || roast.cringeScore}/10</div>
+                    <div className="text-xs text-gray-400 font-medium">{getScoreText(roast.scores?.overall || 5)}</div>
+                  </div>
+                  <button
+                    onClick={handleDownloadCard}
+                    aria-label="Download shareable PNG roast card"
+                    className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm rounded transition focus:outline-none focus:ring-2 focus:ring-blue-400"
+                  >
+                    Download Image 📥
+                  </button>
                 </div>
               </div>
+
+              {/* Warning notice before sharing */}
+              <p className="text-xs text-yellow-500/90 font-medium bg-yellow-950/40 border border-yellow-800/60 p-3 rounded">
+                ⚠️ Warning: This downloadable card contains a burn and score derived from your submitted code. Please review the contents before sharing publicly.
+              </p>
 
               <p className="text-gray-200 text-lg leading-relaxed">{roast.verdict || roast.summary}</p>
 

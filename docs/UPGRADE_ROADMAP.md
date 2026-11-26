@@ -40,11 +40,14 @@
 - **Exact next action**: Proceed to U4 (Roast Card as PNG Client-side).
 
 ## U4: Roast Card as PNG (Client-side)
-- **Status**: Not started (Unverified)
-- **Evidence**: None.
-- **Outstanding Tasks**:
-  - Implement client-side export of roast results as a shareable PNG card.
-- **Exact next action**: Implement client-side PNG card export.
+- **Status**: Complete
+- **Evidence**:
+  - Implemented client-side shareable PNG roast card generator using HTML5 Canvas API (`canvas.toDataURL`) with zero external npm dependencies.
+  - Added "Download Image" button with explicit `aria-label="Download shareable PNG roast card"`.
+  - Added warning notice next to the download button warning users that the card contains an AI burn derived from their input before sharing.
+  - Documented architectural decision in `docs/DECISIONS.md`.
+- **Outstanding Tasks**: None.
+- **Exact next action**: Proceed to U5 (Tests, Accessibility Pass, Docs).
 
 ## U5: Tests, Accessibility Pass, Docs
 - **Status**: Not started (Unverified)
