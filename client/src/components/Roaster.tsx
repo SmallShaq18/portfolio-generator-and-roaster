@@ -121,31 +121,49 @@ ${roastData.summary}
     }
   };
 
+  const handleClearHistory = () => {
+    if (window.confirm("Are you sure you want to clear your roast history?")) {
+      localStorage.removeItem('roast_history');
+      setHistory([]);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-black text-white">
       <div className="max-w-5xl mx-auto px-6 py-12">
 
         {/* Header */}
-        <div className="mb-12">
-          <Link to="/" className="text-sm text-gray-500 hover:text-white mb-4 inline-block">
-            ← Back
-          </Link>
-          <h1 className="text-4xl md:text-5xl font-black mb-3">
-            Roast My Code
-          </h1>
-          <p className="text-gray-400 text-lg">
-            Get honest feedback on your code. Humour included.
-          </p>
+        <div className="mb-12 flex items-center justify-between">
+          <div>
+            <Link to="/" aria-label="Home" className="text-sm text-gray-500 hover:text-white mb-4 inline-block focus:outline-none focus:ring-2 focus:ring-blue-500 rounded">
+              ← Back
+            </Link>
+            <h1 className="text-4xl md:text-5xl font-black mb-3">
+              Roast My Code
+            </h1>
+            <p className="text-gray-400 text-lg">
+              Get honest feedback on your code. Humour included.
+            </p>
+          </div>
+          <div>
+            <button
+              onClick={handleClearHistory}
+              className="text-xs text-gray-400 hover:text-white underline focus:outline-none focus:ring-2 focus:ring-blue-500 rounded px-2 py-1"
+            >
+              Clear roast history
+            </button>
+          </div>
         </div>
 
         {/* Settings */}
         <div className="flex flex-wrap gap-4 items-center mb-6">
           <div className="flex items-center gap-2">
-            <label className="text-sm text-gray-400">Intensity:</label>
+            <label htmlFor="intensity-select" className="text-sm text-gray-400">Intensity:</label>
             <select
+              id="intensity-select"
               value={intensity}
               onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setIntensity(e.target.value as 'polite' | 'medium' | 'savage')}
-              className="bg-zinc-900 border border-gray-800 rounded px-3 py-1.5 text-sm focus:outline-none focus:border-white"
+              className="bg-zinc-900 border border-gray-800 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="polite">Polite</option>
               <option value="medium">Medium</option>
@@ -158,7 +176,7 @@ ${roastData.summary}
               type="checkbox"
               checked={mode === "meme"}
               onChange={(e) => setMode(e.target.checked ? "meme" : "normal")}
-              className="w-4 h-4"
+              className="w-4 h-4 focus:ring-2 focus:ring-blue-500"
             />
             <span className="text-sm">Meme mode 🤡</span>
           </label>
@@ -167,53 +185,61 @@ ${roastData.summary}
         {/* Input Form */}
         <div className="space-y-4 mb-8">
           <div>
-            <label className="block text-sm text-gray-400 mb-2">Your code</label>
+            <label htmlFor="code-input" className="block text-sm text-gray-400 mb-2">Your code</label>
             <textarea
+              id="code-input"
               placeholder="Paste your code here..."
               value={code}
               onChange={(e) => setCode(e.target.value)}
               rows={12}
-              className="w-full bg-zinc-950 border border-gray-800 rounded-lg px-4 py-3 font-mono text-sm focus:outline-none focus:border-white resize-none"
+              className="w-full bg-zinc-950 border border-gray-800 rounded-lg px-4 py-3 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
             />
           </div>
 
           <div className="grid md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm text-gray-400 mb-2">Context (optional)</label>
+              <label htmlFor="context-input" className="block text-sm text-gray-400 mb-2">Context (optional)</label>
               <input
+                id="context-input"
                 placeholder="e.g., 'Part of my React app'"
                 value={context}
                 onChange={(e) => setContext(e.target.value)}
-                className="w-full bg-zinc-950 border border-gray-800 rounded px-4 py-2 text-sm focus:outline-none focus:border-white"
+                className="w-full bg-zinc-950 border border-gray-800 rounded px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
             <div>
-              <label className="block text-sm text-gray-400 mb-2">Language (optional)</label>
+              <label htmlFor="language-input" className="block text-sm text-gray-400 mb-2">Language (optional)</label>
               <input
+                id="language-input"
                 placeholder="e.g., javascript"
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
-                className="w-full bg-zinc-950 border border-gray-800 rounded px-4 py-2 text-sm focus:outline-none focus:border-white"
+                className="w-full bg-zinc-950 border border-gray-800 rounded px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
           </div>
 
-          <button
-            onClick={handleRoast}
-            disabled={isLoading}
-            className={`w-full md:w-auto px-8 py-3 font-bold rounded transition ${
-              isLoading
-                ? 'bg-gray-600 text-gray-400 cursor-not-allowed'
-                : 'bg-white text-black hover:bg-gray-200'
-            }`}
-          >
-            {isLoading ? 'Roasting...' : 'Roast Me 🔥'}
-          </button>
+          <div className="space-y-2">
+            <button
+              onClick={handleRoast}
+              disabled={isLoading}
+              className={`w-full md:w-auto px-8 py-3 font-bold rounded transition focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                isLoading
+                  ? 'bg-gray-600 text-gray-400 cursor-not-allowed'
+                  : 'bg-white text-black hover:bg-gray-200'
+              }`}
+            >
+              {isLoading ? 'Roasting...' : 'Roast Me 🔥'}
+            </button>
+            <p className="text-xs text-yellow-500/90 font-medium">
+              ⚠️ Warning: Do not paste API keys, passwords, secrets, or sensitive personal data. Submitted text is processed by Groq (third-party AI).
+            </p>
+          </div>
 
           <button
             onClick={() => setShowHistory((prev) => !prev)}
-            className="w-full md:w-auto px-8 py-3 font-bold rounded transition bg-zinc-900 text-gray-300 hover:bg-zinc-800"
+            className="w-full md:w-auto px-8 py-3 font-bold rounded transition bg-zinc-900 text-gray-300 hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             {showHistory ? 'Hide History' : `Show History (${history.length})`}
           </button>
@@ -227,7 +253,7 @@ ${roastData.summary}
 
         {/* Loading State */}
         {isLoading && (
-          <div className="mt-8 text-center text-gray-500">
+          <div className="mt-8 text-center text-gray-500" aria-live="polite">
             <p>Roasting your code...</p>
           </div>
         )}
@@ -347,7 +373,7 @@ ${roastData.summary}
 
                   <button
                     onClick={() => copyToClipboard(idx)}
-                    className="text-sm text-gray-400 hover:text-white transition"
+                    className="text-sm text-gray-400 hover:text-white transition focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
                   >
                     {copiedIndex === idx ? "Copied! ✓" : "Copy roast →"}
                   </button>

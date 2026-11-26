@@ -7,6 +7,7 @@ import { Builder } from './components/Builder';
 import { Preview } from './components/PortfolioPreview';
 import {CodeRoaster} from './components/Roaster';
 import LandingPage from './pages/HomePage';
+import PrivacyNotice from './pages/PrivacyNotice';
 import type { AppState, PortfolioData, Template, Theme } from './types/portfolio';
 import { loadState, saveState, debounce } from './utils/storage';
 import { API_URL, getFriendlyErrorMessage } from './utils/api';
@@ -81,27 +82,45 @@ function PortfolioBuilder() {
     }
   };
 
+  const handleClearSavedData = () => {
+    if (window.confirm("Are you sure you want to clear all saved portfolio state and roast history? This cannot be undone.")) {
+      localStorage.removeItem('portfolio_app_state');
+      localStorage.removeItem('roast_history');
+      localStorage.removeItem('portfolio');
+      window.location.reload();
+    }
+  };
+
   return (
-    <div className=" flex flex-col">
+    <div className=" flex flex-col min-h-screen">
       {/* Header */}
       <header className="bg-black text-white shadow-lg">
         <div className="md:hidden">
                   <Link
                     to="/"
-                    className="inline-block text-white/70 m-2 font-black text-sm hover:text-white transform hover:scale-105 transition-all"
+                    aria-label="Home"
+                    className="inline-block text-white/70 m-2 font-black text-sm hover:text-white transform hover:scale-105 transition-all focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
                   >
                     ← Back
                   </Link>
                 </div>
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center">
-          <Link to="/" className="hidden md:block mr-6">
-            <Home size={24} />
-          </Link>
-          <h1 className="text-2xl font-bold">Portfolio Generator</h1>
-          <div className="flex gap-4 items-center">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center">
+            <Link to="/" aria-label="Home" className="hidden md:block mr-6 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded">
+              <Home size={24} />
+            </Link>
+            <h1 className="text-2xl font-bold">Portfolio Generator</h1>
+          </div>
+          <div className="flex items-center gap-4">
+            <button
+              onClick={handleClearSavedData}
+              className="text-xs text-gray-400 hover:text-white underline focus:outline-none focus:ring-2 focus:ring-blue-500 rounded px-2 py-1"
+            >
+              Clear saved data
+            </button>
             <button
               onClick={() => setShowPreview(!showPreview)}
-              className="md:hidden px-5 py-2 ml-2 bg-white text-black rounded-lg hover:bg-gray-100 font-semibold transition-colors"
+              className="md:hidden px-5 py-2 bg-white text-black rounded-lg hover:bg-gray-100 font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               {showPreview ? 'Edit' : 'Preview'}
             </button>
@@ -154,6 +173,7 @@ function App() {
         <Route path="/" element={<LandingPage />} />
         <Route path="generator" element={<PortfolioBuilder />} />
         <Route path="/roast" element={<CodeRoaster />} />
+        <Route path="/privacy" element={<PrivacyNotice />} />
       </Routes>
   );
 }
