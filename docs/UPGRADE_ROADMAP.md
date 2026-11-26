@@ -1,11 +1,10 @@
 # Roast Expansion Roadmap
 
 ## U0: Design Note and Quota Plan
-- **Status**: Not started (Unverified)
-- **Evidence**: None.
-- **Outstanding Tasks**:
-  - Draft design note covering data collected, third-party processors (Groq), abuse risk, and Groq quota/token impact.
-- **Exact next action**: Create and review the design note for U0.
+- **Status**: Complete
+- **Evidence**: Created `docs/design-notes/ROAST_EXPANSION.md` covering request/response analysis, Groq free-tier limits verification table, proposed JSON schema with max lengths and Zod validation, backward compatibility, prompt-injection mitigations, and privacy disclosures.
+- **Outstanding Tasks**: None.
+- **Exact next action**: Proceed to U1 (Quota Protection).
 
 ## U1: Quota Protection (Turnstile, Tighter Limits, Budget Counter, Input Caps)
 - **Status**: Not started (Unverified)
