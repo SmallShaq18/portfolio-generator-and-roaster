@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+import { API_URL, getFriendlyErrorMessage } from '../utils/api';
 
 interface RoastIssue {
   id: string;
@@ -78,7 +77,7 @@ export const CodeRoaster: React.FC = () => {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to roast code');
+        throw { status: response.status, message: 'Failed to roast code' };
       }
 
       const data: RoastResponse = await response.json();
@@ -95,8 +94,9 @@ export const CodeRoaster: React.FC = () => {
       const updatedHistory = [newEntry, ...history].slice(0, 10); // Keep last 10
       setHistory(updatedHistory);
       localStorage.setItem('roast_history', JSON.stringify(updatedHistory));
-    } catch (err) {
-      setError('Failed to roast your code. Try again!');
+    } catch (err: unknown) {
+      const errObj = err as { status?: number };
+      setError(getFriendlyErrorMessage(errObj.status, err));
     } finally {
       setIsLoading(false);
     }
@@ -105,31 +105,26 @@ export const CodeRoaster: React.FC = () => {
   const copyToClipboard = (index?: number) => {
     const roastData = index !== undefined ? history[index].response : roast;
     if (!roastData) return;
-    
+
     const text = `I asked an AI to roast my code 😭
 
 Cringe score: ${roastData.cringeScore}/10
 ${roastData.summary}
 
 "${roastData.issues[0]?.text}"`;
-    
+
     navigator.clipboard.writeText(text);
-    
+
     if (index !== undefined) {
       setCopiedIndex(index);
       setTimeout(() => setCopiedIndex(null), 2000);
     }
   };
 
-  /*const loadFromHistory = (item: RoastHistory) => {
-    setRoast(item.response);
-    setShowHistory(false);
-  };*/
-
   return (
     <div className="min-h-screen bg-black text-white">
       <div className="max-w-5xl mx-auto px-6 py-12">
-        
+
         {/* Header */}
         <div className="mb-12">
           <Link to="/" className="text-sm text-gray-500 hover:text-white mb-4 inline-block">
@@ -149,7 +144,7 @@ ${roastData.summary}
             <label className="text-sm text-gray-400">Intensity:</label>
             <select
               value={intensity}
-              onChange={(e) => setIntensity(e.target.value as any)}
+              onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setIntensity(e.target.value as 'polite' | 'medium' | 'savage')}
               className="bg-zinc-900 border border-gray-800 rounded px-3 py-1.5 text-sm focus:outline-none focus:border-white"
             >
               <option value="polite">Polite</option>
@@ -225,7 +220,7 @@ ${roastData.summary}
         </div>
 
         {error && (
-          <div className="mb-8 p-4 bg-red-900/50 border border-red-800 rounded text-red-200">
+          <div className="mb-8 p-4 bg-red-900/50 border border-red-800 rounded text-red-200" role="alert">
             {error}
           </div>
         )}
@@ -325,7 +320,7 @@ ${roastData.summary}
         )}
 
         {/* History */}
-        
+
         {showHistory && (
             <>
             {history.length > 0 && (
@@ -370,7 +365,7 @@ ${roastData.summary}
           </div>
         )}
 
-        
+
 
       </div>
     </div>

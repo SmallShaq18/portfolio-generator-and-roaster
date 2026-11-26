@@ -9,9 +9,8 @@ import {CodeRoaster} from './components/Roaster';
 import LandingPage from './pages/HomePage';
 import type { AppState, PortfolioData, Template, Theme } from './types/portfolio';
 import { loadState, saveState, debounce } from './utils/storage';
+import { API_URL, getFriendlyErrorMessage } from './utils/api';
 import { Home } from 'lucide-react';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
 function PortfolioBuilder() {
   const [state, setState] = useState<AppState>(loadState());
@@ -61,7 +60,7 @@ function PortfolioBuilder() {
       });
 
       if (!response.ok) {
-        throw new Error('Export failed');
+        throw { status: response.status, message: 'Export failed' };
       }
 
       const blob = await response.blob();
@@ -73,9 +72,10 @@ function PortfolioBuilder() {
       a.click();
       document.body.removeChild(a);
       window.URL.revokeObjectURL(url);
-    } catch (error) {
+    } catch (error: unknown) {
       console.error('Export error:', error);
-      setExportError('Failed to export portfolio. Please try again.');
+      const errObj = error as { status?: number };
+      setExportError(getFriendlyErrorMessage(errObj.status, error));
     } finally {
       setIsExporting(false);
     }
@@ -110,7 +110,7 @@ function PortfolioBuilder() {
       </header>
 
       {exportError && (
-        <div className="bg-red-50 border-b-2 border-red-200 px-6 py-3">
+        <div className="bg-red-50 border-b-2 border-red-200 px-6 py-3" role="alert">
           <p className="text-center text-red-700 font-semibold">{exportError}</p>
         </div>
       )}
