@@ -50,11 +50,14 @@
 - **Exact next action**: Proceed to U5 (Tests, Accessibility Pass, Docs).
 
 ## U5: Tests, Accessibility Pass, Docs
-- **Status**: Not started (Unverified)
-- **Evidence**: None.
-- **Outstanding Tasks**:
-  - Comprehensive test coverage, WCAG accessibility audit, and documentation updates.
-- **Exact next action**: Run tests, accessibility pass, and documentation updates.
+- **Status**: Complete
+- **Evidence**:
+  - Conducted keyboard-only accessibility review of roast flow (added focus ref to results heading on load, `role="alert"` error region, explicit `<label htmlFor>`, focus rings).
+  - Updated Privacy Notice (`client/src/pages/PrivacyNotice.tsx`) with Turnstile, tone/structured data processing, and roast card generation disclosures.
+  - Produced `docs/VERIFICATION_REPORT.md` with state per feature and command build/test outputs.
+  - Listed unverified post-deployment items (live Turnstile, real Groq limits, edge 429s).
+- **Outstanding Tasks**: None.
+- **Exact next action**: Proceed to U6 (Optional: Streaming, GitHub Profile Roast, URL Roast) or deployment.
 
 ## U6: Optional: Streaming, GitHub Profile Roast, URL Roast
 - **Status**: Not started (Unverified)

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router';
 import { API_URL, getFriendlyErrorMessage } from '../utils/api';
 
@@ -61,6 +61,15 @@ export const CodeRoaster: React.FC = () => {
   const [copiedSnippetKey, setCopiedSnippetKey] = useState<string | null>(null);
   const [ariaLiveMsg, setAriaLiveMsg] = useState('');
 
+  const resultsHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  // Focus results heading when new roast loads for screen-reader and keyboard accessibility
+  useEffect(() => {
+    if (roast && !isLoading) {
+      resultsHeadingRef.current?.focus();
+    }
+  }, [roast, isLoading]);
+
   // Expose turnstile callback globally for widget
   useEffect(() => {
     (window as Window & { setTurnstileToken?: (token: string) => void }).setTurnstileToken = (token: string) => {
@@ -69,8 +78,6 @@ export const CodeRoaster: React.FC = () => {
       }
     };
   }, []);
-
-  // Load history from localStorage
   useEffect(() => {
     const saved = localStorage.getItem('roast_history');
     if (saved) {
@@ -426,7 +433,7 @@ ${roastData.verdict || roastData.summary}
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <span className="text-xs uppercase tracking-wider text-gray-500 font-semibold">Tone: {roast.tone}</span>
-                  <h3 className="text-2xl font-bold mt-1">Roast Verdict</h3>
+                  <h3 ref={resultsHeadingRef} tabIndex={-1} className="text-2xl font-bold mt-1 focus:outline-none focus:ring-1 focus:ring-blue-500 rounded">Roast Verdict</h3>
                 </div>
                 <div className="flex items-center gap-4">
                   <div className="text-right">
