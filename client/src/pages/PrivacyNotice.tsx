@@ -16,6 +16,9 @@ export default function PrivacyNotice() {
             <strong>AI Code Roasting:</strong> Portfolio and code text you submit is sent to <strong>Groq</strong> (third-party AI processor) to generate code roasts and feedback.
           </li>
           <li>
+            <strong>Security Verification (Turnstile):</strong> Cloudflare Turnstile is used to protect against automated spam and abuse without tracking personal data beyond security verification.
+          </li>
+          <li>
             <strong>Local Browser Storage:</strong> Your portfolio state and roast history are stored locally in your browser (<code>localStorage</code>) until cleared via the "Clear saved data" control.
           </li>
           <li>

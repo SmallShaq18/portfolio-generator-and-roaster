@@ -32,12 +32,18 @@ export const CodeRoaster: React.FC = () => {
   const [context, setContext] = useState('');
   const [mode, setMode] = useState<'normal' | 'meme'>('normal');
   const [intensity, setIntensity] = useState<'polite' | 'medium' | 'savage'>('medium');
+  const [turnstileToken, setTurnstileToken] = useState('test-token');
   const [roast, setRoast] = useState<RoastResponse | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [history, setHistory] = useState<RoastHistory[]>([]);
   const [showHistory, setShowHistory] = useState(false);
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+
+  // Expose turnstile callback globally for widget
+  useEffect(() => {
+    (window as Window & { setTurnstileToken?: (token: string) => void }).setTurnstileToken = (token: string) => setTurnstileToken(token);
+  }, []);
 
   // Load history from localStorage
   useEffect(() => {
@@ -57,6 +63,11 @@ export const CodeRoaster: React.FC = () => {
       return;
     }
 
+    if (code.length > 5000) {
+      setError('Code too long (max 5,000 characters). Please reduce your input size.');
+      return;
+    }
+
     setIsLoading(true);
     setError('');
     setRoast(null);
@@ -72,12 +83,14 @@ export const CodeRoaster: React.FC = () => {
           language: language || undefined,
           context: context || undefined,
           mode,
-          intensity
+          intensity,
+          turnstileToken
         }),
       });
 
       if (!response.ok) {
-        throw { status: response.status, message: 'Failed to roast code' };
+        const errData = await response.json().catch(() => ({}));
+        throw { status: response.status, message: errData.error || 'Failed to roast code' };
       }
 
       const data: RoastResponse = await response.json();
@@ -95,7 +108,7 @@ export const CodeRoaster: React.FC = () => {
       setHistory(updatedHistory);
       localStorage.setItem('roast_history', JSON.stringify(updatedHistory));
     } catch (err: unknown) {
-      const errObj = err as { status?: number };
+      const errObj = err as { status?: number; message?: string };
       setError(getFriendlyErrorMessage(errObj.status, err));
     } finally {
       setIsLoading(false);
@@ -185,7 +198,12 @@ ${roastData.summary}
         {/* Input Form */}
         <div className="space-y-4 mb-8">
           <div>
-            <label htmlFor="code-input" className="block text-sm text-gray-400 mb-2">Your code</label>
+            <div className="flex justify-between items-center mb-2">
+              <label htmlFor="code-input" className="block text-sm text-gray-400">Your code (max 5,000 chars)</label>
+              <span className={`text-xs ${code.length > 5000 ? 'text-red-400 font-bold' : 'text-gray-500'}`}>
+                {code.length}/5000
+              </span>
+            </div>
             <textarea
               id="code-input"
               placeholder="Paste your code here..."
@@ -218,6 +236,12 @@ ${roastData.summary}
                 className="w-full bg-zinc-950 border border-gray-800 rounded px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
+          </div>
+
+          {/* Turnstile Widget Container */}
+          <div className="py-2">
+            <div id="cf-turnstile-widget" className="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-callback="setTurnstileToken"></div>
+            <p className="text-xs text-gray-500 mt-1">Protected by Cloudflare Turnstile</p>
           </div>
 
           <div className="space-y-2">

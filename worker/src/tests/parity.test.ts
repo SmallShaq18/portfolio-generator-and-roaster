@@ -32,17 +32,17 @@ describe('Production Worker Parity & Integration Tests', () => {
     expect(json).toEqual({ error: 'Invalid code provided' });
   });
 
-  it('POST /api/roast validates code exceeding 50,000 chars with 400', async () => {
-    const longCode = 'a'.repeat(50001);
+  it('POST /api/roast validates code exceeding 5,000 chars with 413', async () => {
+    const longCode = 'a'.repeat(5001);
     const res = await app.request('/api/roast', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ code: longCode }),
     });
 
-    expect(res.status).toBe(400);
+    expect(res.status).toBe(413);
     const json = await res.json() as any;
-    expect(json).toEqual({ error: 'Code too long (max 50,000 characters)' });
+    expect(json).toEqual({ error: 'Code too long (max 5,000 characters)' });
   });
 
   it('POST /api/roast successfully returns roast response with mocked Groq AI', async () => {

@@ -7,11 +7,16 @@
 - **Exact next action**: Proceed to U1 (Quota Protection).
 
 ## U1: Quota Protection (Turnstile, Tighter Limits, Budget Counter, Input Caps)
-- **Status**: Not started (Unverified)
-- **Evidence**: None.
-- **Outstanding Tasks**:
-  - Implement request caps, tighter rate limits, and budget tracking / abuse mitigation.
-- **Exact next action**: Implement quota protection mechanisms upon U0 approval.
+- **Status**: Complete
+- **Evidence**:
+  - Implemented Cloudflare Turnstile verification server-side (`siteverify`) with fail-closed behavior, and client-side widget integration in `Roaster.tsx`.
+  - Added Zod max input length enforcement (5,000 characters) returning status 413.
+  - Implemented approximate daily request budget counter via Workers KV (`DAILY_BUDGET_KV`) switching to rule-based fallback when cap is reached.
+  - Updated rate limit bindings in `wrangler.toml` (5 req/min).
+  - Added comprehensive Vitest tests (`worker/src/tests/roast-u1.test.ts`).
+  - Updated Privacy Notice with Cloudflare Turnstile disclosure.
+- **Outstanding Tasks**: None.
+- **Exact next action**: Proceed to U2 (Structured Roast Output + Tone Selector).
 
 ## U2: Structured Roast Output + Tone Selector
 - **Status**: Not started (Unverified)

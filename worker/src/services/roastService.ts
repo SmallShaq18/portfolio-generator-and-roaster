@@ -4,6 +4,7 @@ export interface RoastInput {
   context?: string;
   mode?: "normal" | "meme";
   intensity?: "polite" | "medium" | "savage";
+  turnstileToken?: string;
 }
 
 export interface RoastIssue {
