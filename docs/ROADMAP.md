@@ -87,4 +87,14 @@
   - Final review and explicit user approval before running `wrangler deploy`.
 
 ---
-**Exact next action**: Proceed to PoC C (Groq API call with secret binding).
+
+## Command & Test Checklist (Latest Execution Results)
+
+| Component | Command | Result | Evidence / Output |
+|---|---|---|---|
+| **Client** | `cd client && npm run build` | **PASSED** | `tsc -b && vite build` succeeded (1725 modules transformed). |
+| **Client** | `cd client && npm run lint` | **PASSED** | `eslint .` succeeded with **0 errors**, 1 warning. |
+| **Client** | `cd client && npm test` | **PASSED** | Executed successfully (`Client tests passed`). |
+| **Server** | `cd server && npm run build` | **PASSED** | `tsc` succeeded with 0 errors. |
+| **Worker** | `cd worker && npm test` | **PASSED** | Vitest run succeeded (`8 passed` across `parity.test.ts` and `export-parity.test.ts`). |
+| **Worker** | `cd worker && npm run typecheck` | **PASSED** | `tsc --noEmit` succeeded with 0 errors. |
