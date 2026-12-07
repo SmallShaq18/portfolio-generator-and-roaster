@@ -399,8 +399,9 @@ No markdown, no code blocks, ONLY the JSON object.`;
       detectedLanguage,
       timestamp: Date.now()
     };
-  } catch (err) {
+  } catch (err: any) {
     clearTimeout(timeoutId);
+    console.error('Groq fetch exception:', err?.message || err);
     return roastCode(input);
   }
 }
