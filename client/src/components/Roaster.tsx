@@ -48,6 +48,9 @@ interface RoastHistory {
 
 export const CodeRoaster: React.FC = () => {
   const [code, setCode] = useState('');
+  const [inputMode, setInputMode] = useState<'code' | 'github' | 'url'>('code');
+  const [githubUsername, setGithubUsername] = useState('');
+  const [portfolioUrl, setPortfolioUrl] = useState('');
   const [language, setLanguage] = useState('');
   const [context, setContext] = useState('');
   const [tone, setTone] = useState<"professional" | "sarcastic" | "pirate" | "poet">('professional');
@@ -90,14 +93,35 @@ export const CodeRoaster: React.FC = () => {
   }, []);
 
   const handleRoast = async () => {
-    if (!code.trim()) {
-      setError('Please paste some code first!');
-      return;
-    }
+    const payload: any = {
+      tone,
+      turnstileToken,
+      language: language || undefined,
+      context: context || undefined,
+    };
 
-    if (code.length > 5000) {
-      setError('Code too long (max 5,000 characters). Please reduce your input size.');
-      return;
+    if (inputMode === 'code') {
+      if (!code.trim()) {
+        setError('Please paste some code first!');
+        return;
+      }
+      if (code.length > 5000) {
+        setError('Code too long (max 5,000 characters). Please reduce your input size.');
+        return;
+      }
+      payload.code = code;
+    } else if (inputMode === 'github') {
+      if (!githubUsername.trim()) {
+        setError('Please enter a GitHub username!');
+        return;
+      }
+      payload.githubUsername = githubUsername.trim();
+    } else if (inputMode === 'url') {
+      if (!portfolioUrl.trim()) {
+        setError('Please enter a portfolio website URL!');
+        return;
+      }
+      payload.url = portfolioUrl.trim();
     }
 
     setIsLoading(true);
@@ -110,13 +134,7 @@ export const CodeRoaster: React.FC = () => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          code,
-          language: language || undefined,
-          context: context || undefined,
-          tone,
-          turnstileToken
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (!response.ok) {
@@ -127,10 +145,14 @@ export const CodeRoaster: React.FC = () => {
       const data: RoastResponse = await response.json();
       setRoast(data);
 
+      const displaySummary = inputMode === 'code'
+        ? (code.substring(0, 100) + (code.length > 100 ? '...' : ''))
+        : (inputMode === 'github' ? `GitHub: ${githubUsername}` : `URL: ${portfolioUrl}`);
+
       // Save to history
       const newEntry: RoastHistory = {
         id: Date.now().toString(),
-        code: code.substring(0, 100) + (code.length > 100 ? '...' : ''),
+        code: displaySummary,
         language: data.detectedLanguage,
         response: data,
         timestamp: Date.now()
@@ -338,24 +360,79 @@ ${roastData.verdict || roastData.summary}
           </div>
         </fieldset>
 
+        {/* Input Mode Selector */}
+        <div className="flex border-b border-gray-800 mb-6" role="tablist" aria-label="Roast Source">
+          {[
+            { id: 'code', label: 'Paste Code 💻' },
+            { id: 'github', label: 'GitHub Profile 🐙' },
+            { id: 'url', label: 'Website URL 🌐' }
+          ].map((mode) => (
+            <button
+              key={mode.id}
+              role="tab"
+              aria-selected={inputMode === mode.id}
+              onClick={() => { setInputMode(mode.id as any); setError(''); }}
+              className={`px-6 py-3 font-bold text-sm border-b-2 transition focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                inputMode === mode.id
+                  ? 'border-white text-white'
+                  : 'border-transparent text-gray-500 hover:text-gray-300'
+              }`}
+            >
+              {mode.label}
+            </button>
+          ))}
+        </div>
+
         {/* Input Form */}
         <div className="space-y-4 mb-8">
-          <div>
-            <div className="flex justify-between items-center mb-2">
-              <label htmlFor="code-input" className="block text-sm text-gray-400">Your code (max 5,000 chars)</label>
-              <span className={`text-xs ${code.length > 5000 ? 'text-red-400 font-bold' : 'text-gray-500'}`}>
-                {code.length}/5000
-              </span>
+          {inputMode === 'code' && (
+            <div>
+              <div className="flex justify-between items-center mb-2">
+                <label htmlFor="code-input" className="block text-sm text-gray-400">Your code (max 5,000 chars)</label>
+                <span className={`text-xs ${code.length > 5000 ? 'text-red-400 font-bold' : 'text-gray-500'}`}>
+                  {code.length}/5000
+                </span>
+              </div>
+              <textarea
+                id="code-input"
+                placeholder="Paste your code here..."
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                rows={12}
+                className="w-full bg-zinc-950 border border-gray-800 rounded-lg px-4 py-3 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+              />
             </div>
-            <textarea
-              id="code-input"
-              placeholder="Paste your code here..."
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              rows={12}
-              className="w-full bg-zinc-950 border border-gray-800 rounded-lg px-4 py-3 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
-            />
-          </div>
+          )}
+
+          {inputMode === 'github' && (
+            <div>
+              <label htmlFor="github-input" className="block text-sm text-gray-400 mb-2">GitHub Username</label>
+              <input
+                id="github-input"
+                type="text"
+                placeholder="e.g., torvalds, octocat"
+                value={githubUsername}
+                onChange={(e) => setGithubUsername(e.target.value)}
+                className="w-full bg-zinc-950 border border-gray-800 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <p className="text-xs text-gray-500 mt-2">Fetches your public GitHub profile and top repositories to roast.</p>
+            </div>
+          )}
+
+          {inputMode === 'url' && (
+            <div>
+              <label htmlFor="url-input" className="block text-sm text-gray-400 mb-2">Portfolio Website URL</label>
+              <input
+                id="url-input"
+                type="url"
+                placeholder="https://myportfolio.com"
+                value={portfolioUrl}
+                onChange={(e) => setPortfolioUrl(e.target.value)}
+                className="w-full bg-zinc-950 border border-gray-800 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+              <p className="text-xs text-gray-500 mt-2">Fetches the public HTML text from your secure HTTPS portfolio site to roast.</p>
+            </div>
+          )}
 
           <div className="grid md:grid-cols-2 gap-4">
             <div>

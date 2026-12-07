@@ -1,18 +1,28 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { roastCode, roastCodeWithAI, RoastInput } from '../services/roastService';
+import { fetchGitHubProfile, fetchPortfolioUrl } from '../services/fetchService';
 import { rateLimitMiddleware } from '../middleware/rateLimit';
 
 const roastInputSchema = z.object({
-  code: z.string({ required_error: 'Invalid code provided', invalid_type_error: 'Invalid code provided' })
-    .min(1, 'Invalid code provided')
-    .max(5000, 'Code too long (max 5,000 characters)'),
+  code: z.string({
+    required_error: 'Invalid code provided',
+    invalid_type_error: 'Invalid code provided',
+  }).min(1, 'Invalid code provided').max(5000, 'Code too long (max 5,000 characters)').optional(),
+  githubUsername: z.string({
+    invalid_type_error: 'Invalid GitHub username',
+  }).max(100, 'GitHub username too long').optional(),
+  url: z.string({
+    invalid_type_error: 'Invalid portfolio URL provided',
+  }).max(500, 'URL too long').optional(),
   language: z.string().optional(),
   context: z.string().optional(),
   mode: z.enum(['normal', 'meme']).optional(),
   intensity: z.enum(['polite', 'medium', 'savage']).optional(),
   tone: z.enum(['professional', 'sarcastic', 'pirate', 'poet']).optional(),
   turnstileToken: z.string().optional(),
+}).refine(data => Boolean(data.code || data.githubUsername || data.url), {
+  message: 'Invalid code provided',
 });
 
 async function verifyTurnstile(token: string, secret?: string, remoteIp?: string): Promise<boolean> {
@@ -73,12 +83,36 @@ roastRouter.post('/', rateLimitMiddleware('roast'), async (c) => {
       return c.json({ error: msg }, status);
     }
 
-    const input: RoastInput = validation.data;
+    const input: any = validation.data;
+    let codeToRoast = input.code;
+
+    if (input.githubUsername) {
+      try {
+        codeToRoast = await fetchGitHubProfile(input.githubUsername);
+      } catch (err: any) {
+        return c.json({ error: err.message || 'Failed to fetch GitHub profile' }, 400);
+      }
+    } else if (input.url) {
+      try {
+        codeToRoast = await fetchPortfolioUrl(input.url);
+      } catch (err: any) {
+        return c.json({ error: err.message || 'Failed to fetch portfolio URL' }, 400);
+      }
+    }
+
+    if (!codeToRoast) {
+      return c.json({ error: 'Invalid code provided' }, 400);
+    }
+
+    const resolvedInput: RoastInput = {
+      ...input,
+      code: codeToRoast,
+    };
 
     // Turnstile verification (fail closed if secret is present)
     const turnstileSecret = c.env?.TURNSTILE_SECRET || (typeof globalThis !== 'undefined' && (globalThis as any).process?.env?.TURNSTILE_SECRET);
     if (turnstileSecret) {
-      const token = input.turnstileToken || c.req.header('cf-turnstile-response');
+      const token = resolvedInput.turnstileToken || c.req.header('cf-turnstile-response');
       if (!token) {
         return c.json({ error: 'Security verification required' }, 422);
       }
@@ -96,15 +130,15 @@ roastRouter.post('/', rateLimitMiddleware('roast'), async (c) => {
     console.log(JSON.stringify({
       route: '/api/roast',
       action: 'roast_attempt',
-      language: input.language || 'auto-detect',
-      tone: input.tone || 'professional',
+      language: resolvedInput.language || 'auto-detect',
+      tone: resolvedInput.tone || 'professional',
       dailyCapHit,
       durationMs: Date.now() - start
     }));
 
     let response;
     if (dailyCapHit) {
-      response = roastCode(input);
+      response = roastCode(resolvedInput);
       console.log(JSON.stringify({
         route: '/api/roast',
         status: 200,
@@ -114,7 +148,7 @@ roastRouter.post('/', rateLimitMiddleware('roast'), async (c) => {
     } else {
       try {
         const apiKey = c.env?.GROQ_API_KEY || (typeof globalThis !== 'undefined' && (globalThis as any).process?.env?.GROQ_API_KEY);
-        response = await roastCodeWithAI(input, apiKey);
+        response = await roastCodeWithAI(resolvedInput, apiKey);
         console.log(JSON.stringify({
           route: '/api/roast',
           status: 200,
@@ -128,7 +162,7 @@ roastRouter.post('/', rateLimitMiddleware('roast'), async (c) => {
           result: 'fallback_success',
           durationMs: Date.now() - start
         }));
-        response = roastCode(input);
+        response = roastCode(resolvedInput);
       }
     }
 
