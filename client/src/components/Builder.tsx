@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import type { PortfolioData, Template, Theme, Project, SocialLink } from '../types/portfolio';
 import { Link } from 'react-router';
+import { Badge, Button, Field, Input, Textarea } from './ui';
 
 interface Props {
   data: PortfolioData;
@@ -118,25 +119,25 @@ export const Builder: React.FC<Props> = ({
   };
 
   return (
-    <div className="h-full overflow-auto bg-gray-50">
+    <div className="h-full overflow-auto bg-bg text-text">
       <div className="max-w-3xl mx-auto p-6 space-y-4">
         {/* Header */}
-        <div className="bg-white p-6 rounded-lg shadow-sm">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Portfolio Builder</h1>
-          <p className="text-gray-600">Create your professional portfolio</p>
+        <div className="bg-surface text-text border-[3px] border-border rounded-brutal-lg shadow-brutal p-6">
+          <h1 className="text-3xl font-bold text-text mb-2">Portfolio Builder</h1>
+          <p className="text-text-muted">Create your professional portfolio</p>
         </div>
 
         {/* Bio Accordion */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-surface text-text rounded-brutal shadow-brutal border-[3px] border-border overflow-hidden">
           <button
             onClick={() => toggleSection('bio')}
-            className="w-full px-6 py-4 flex justify-between items-center hover:bg-gray-50 transition-colors"
+            className="w-full px-6 py-4 flex justify-between items-center hover:bg-ember-soft hover:text-on-ember-soft transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ember focus-visible:ring-inset"
           >
             <div className="flex items-center gap-3">
-              <h2 className="text-xl font-bold text-gray-900">Bio Information</h2>
+              <h2 className="text-xl font-bold text-text">Bio Information</h2>
             </div>
             <svg
-              className={`w-6 h-6 text-gray-600 transition-transform duration-200 ${openSections.bio ? 'rotate-180' : ''}`}
+              className={`w-6 h-6 text-text-muted transition-transform duration-200 motion-reduce:transition-none ${openSections.bio ? 'rotate-180' : ''}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -146,52 +147,51 @@ export const Builder: React.FC<Props> = ({
           </button>
           
           <div className={`overflow-hidden transition-all duration-300 ${openSections.bio ? 'max-h-[800px]' : 'max-h-0'}`}>
-            <div className="px-6 pb-6 space-y-4 border-t border-gray-100">
+            <div className="px-6 pb-6 space-y-4 border-t-[3px] border-border">
               <div className="pt-4">
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Name</label>
-                <input
-                  type="text"
-                  value={data.bio.name}
-                  onChange={(e) => updateBio('name', e.target.value)}
-                  className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
-                  placeholder="Your full name"
-                />
+                <Field label="Name" htmlFor="builder-bio-name">
+                  <Input
+                    id="builder-bio-name"
+                    type="text"
+                    value={data.bio.name}
+                    onChange={(e) => updateBio('name', e.target.value)}
+                    placeholder="Your full name"
+                  />
+                </Field>
               </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Role</label>
-                <input
+              <Field label="Role" htmlFor="builder-bio-role">
+                <Input
+                  id="builder-bio-role"
                   type="text"
                   value={data.bio.role}
                   onChange={(e) => updateBio('role', e.target.value)}
-                  className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
                   placeholder="e.g., Full-Stack Developer"
                 />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">About</label>
-                <textarea
+              </Field>
+              <Field label="About" htmlFor="builder-bio-about">
+                <Textarea
+                  id="builder-bio-about"
                   value={data.bio.about}
                   onChange={(e) => updateBio('about', e.target.value)}
                   rows={4}
-                  className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 transition-colors resize-none"
                   placeholder="Tell us about yourself..."
                 />
-              </div>
+              </Field>
             </div>
           </div>
         </div>
 
         {/* Skills Accordion */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-surface text-text rounded-brutal shadow-brutal border-[3px] border-border overflow-hidden">
           <button
             onClick={() => toggleSection('skills')}
-            className="w-full px-6 py-4 flex justify-between items-center hover:bg-gray-50 transition-colors"
+            className="w-full px-6 py-4 flex justify-between items-center hover:bg-ember-soft hover:text-on-ember-soft transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ember focus-visible:ring-inset"
           >
             <div className="flex items-center gap-3">
-              <h2 className="text-xl font-bold text-gray-900">Skills</h2>
+              <h2 className="text-xl font-bold text-text">Skills</h2>
             </div>
             <svg
-              className={`w-6 h-6 text-gray-600 transition-transform duration-200 ${openSections.skills ? 'rotate-180' : ''}`}
+              className={`w-6 h-6 text-text-muted transition-transform duration-200 motion-reduce:transition-none ${openSections.skills ? 'rotate-180' : ''}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -201,37 +201,31 @@ export const Builder: React.FC<Props> = ({
           </button>
           
           <div className={`overflow-hidden transition-all duration-300 ${openSections.skills ? 'max-h-[600px]' : 'max-h-0'}`}>
-            <div className="px-6 pb-6 space-y-4 border-t border-gray-100">
+            <div className="px-6 pb-6 space-y-4 border-t-[3px] border-border">
               <div className="flex gap-2 pt-4">
-                <input
-                  type="text"
-                  value={skillInput}
-                  onChange={(e) => setSkillInput(e.target.value)}
-                  onKeyPress={(e) => e.key === 'Enter' && addSkill()}
-                  placeholder="Add a skill (press Enter)"
-                  className="flex-1 px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
-                />
-                <button
-                  onClick={addSkill}
-                  className="px-6 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-semibold transition-colors"
-                >
+                <Field label="Add a skill" htmlFor="builder-skill-input">
+                  <Input
+                    id="builder-skill-input"
+                    type="text"
+                    value={skillInput}
+                    onChange={(e) => setSkillInput(e.target.value)}
+                    onKeyPress={(e) => e.key === 'Enter' && addSkill()}
+                    placeholder="Add a skill (press Enter)"
+                    className="flex-1"
+                  />
+                </Field>
+                <Button onClick={addSkill}>
                   Add
-                </button>
+                </Button>
               </div>
               <div className="flex flex-wrap gap-2">
                 {data.skills.map((skill, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-700 rounded-lg font-medium border border-blue-200"
-                  >
+                  <Badge key={idx} variant="secondary" className="gap-2 px-3 py-1.5 text-sm font-medium normal-case">
                     <span>{skill}</span>
-                    <button
-                      onClick={() => removeSkill(idx)}
-                      className="text-blue-600 hover:text-blue-800 font-bold text-lg leading-none"
-                    >
+                    <Button variant="ghost" size="sm" onClick={() => removeSkill(idx)} aria-label={`Remove skill ${skill}`} className="min-h-0 px-1 py-0 text-base leading-none">
                       ×
-                    </button>
-                  </div>
+                    </Button>
+                  </Badge>
                 ))}
               </div>
             </div>
@@ -239,19 +233,19 @@ export const Builder: React.FC<Props> = ({
         </div>
 
         {/* Projects Accordion */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-surface text-text rounded-brutal shadow-brutal border-[3px] border-border overflow-hidden">
           <button
             onClick={() => toggleSection('projects')}
-            className="w-full px-6 py-4 flex justify-between items-center hover:bg-gray-50 transition-colors"
+            className="w-full px-6 py-4 flex justify-between items-center hover:bg-ember-soft hover:text-on-ember-soft transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ember focus-visible:ring-inset"
           >
             <div className="flex items-center gap-3">
               <div>
-                <h2 className="text-xl text-left font-bold text-gray-900">Projects</h2>
-                <p className="text-xs text-gray-500 mt-0.5">Click on any project to edit it</p>
+                <h2 className="text-xl text-left font-bold text-text">Projects</h2>
+                <p className="text-xs text-text-muted mt-0.5">Click on any project to edit it</p>
               </div>
             </div>
             <svg
-              className={`w-6 h-6 text-gray-600 transition-transform duration-200 ${openSections.projects ? 'rotate-180' : ''}`}
+              className={`w-6 h-6 text-text-muted transition-transform duration-200 motion-reduce:transition-none ${openSections.projects ? 'rotate-180' : ''}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -261,81 +255,65 @@ export const Builder: React.FC<Props> = ({
           </button>
           
           <div className={`overflow-hidden transition-all duration-300 ${openSections.projects ? 'max-h-[2000px]' : 'max-h-0'}`}>
-            <div className="px-6 pb-6 space-y-4 border-t border-gray-100">
+            <div className="px-6 pb-6 space-y-4 border-t-[3px] border-border">
               <div className="flex justify-between items-center pt-4">
-                <p className="text-sm text-gray-600">
+                <p className="text-sm text-text-muted">
                   {data.projects.length === 0 ? 'No projects yet' : `${data.projects.length} project${data.projects.length === 1 ? '' : 's'}`}
                 </p>
-                <button
-                  onClick={addProject}
-                  className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold transition-colors text-sm"
-                >
+                <Button size="sm" onClick={addProject}>
                   + Add New Project
-                </button>
+                </Button>
               </div>
               
               {data.projects.length === 0 ? (
-                <div className="text-center py-8 text-gray-500">
+                <div className="text-center py-8 text-text-muted">
                   <p className="text-sm">Click "Add New Project" to showcase your work</p>
                 </div>
               ) : (
                 <div className="space-y-3">
                   {data.projects.map((project, index) => (
-                    <div key={project.id} className="p-5 bg-gray-50 rounded-lg border-2 border-gray-200 hover:border-blue-300 transition-colors space-y-3">
+                    <div key={project.id} className="p-5 bg-surface text-text rounded-brutal border-[3px] border-border space-y-3">
                       <div className="flex justify-between items-start">
                         <div className="flex items-center gap-2">
-                          <span className="flex items-center justify-center w-6 h-6 rounded-full bg-blue-100 text-blue-600 text-xs font-bold">
+                          <Badge variant="ember" aria-label={`Project ${index + 1}`}>
                             {index + 1}
-                          </span>
-                          <h3 className="font-semibold text-gray-900 text-sm">Edit Project</h3>
+                          </Badge>
+                          <h3 className="font-semibold text-text text-sm">Edit Project</h3>
                         </div>
-                        <button
-                          onClick={() => removeProject(project.id)}
-                          className="px-3 py-1 text-red-600 hover:text-white hover:bg-red-600 rounded font-semibold text-xs transition-colors"
-                        >
+                        <Button variant="danger" size="sm" onClick={() => removeProject(project.id)}>
                           Delete
-                        </button>
+                        </Button>
                       </div>
                       
-                      <div>
-                        <label className="block text-xs font-semibold text-gray-600 mb-1.5">
-                          Project Title *
-                        </label>
-                        <input
+                      <Field label="Project Title *" htmlFor={`builder-project-title-${project.id}`}>
+                        <Input
+                          id={`builder-project-title-${project.id}`}
                           type="text"
                           value={project.title}
                           onChange={(e) => updateProject(project.id, 'title', e.target.value)}
                           placeholder="e.g., E-Commerce Platform"
-                          className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
                         />
-                      </div>
+                      </Field>
                       
-                      <div>
-                        <label className="block text-xs font-semibold text-gray-600 mb-1.5">
-                          Description *
-                        </label>
-                        <textarea
+                      <Field label="Description *" htmlFor={`builder-project-desc-${project.id}`}>
+                        <Textarea
+                          id={`builder-project-desc-${project.id}`}
                           value={project.description}
                           onChange={(e) => updateProject(project.id, 'description', e.target.value)}
                           placeholder="Describe what you built, the technologies used, and the impact..."
                           rows={3}
-                          className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 transition-colors resize-none"
                         />
-                      </div>
+                      </Field>
                       
-                      <div>
-                        <label className="block text-xs font-semibold text-gray-600 mb-1.5">
-                          Project Link (Optional)
-                        </label>
-                        <input
+                      <Field label="Project Link (Optional)" htmlFor={`builder-project-link-${project.id}`} hint="Add a GitHub repo, live demo, or case study link">
+                        <Input
+                          id={`builder-project-link-${project.id}`}
                           type="url"
                           value={project.link || ''}
                           onChange={(e) => updateProject(project.id, 'link', e.target.value)}
                           placeholder="https://github.com/username/project or https://myproject.com"
-                          className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
                         />
-                        <p className="text-xs text-gray-500 mt-1">Add a GitHub repo, live demo, or case study link</p>
-                      </div>
+                      </Field>
                     </div>
                   ))}
                 </div>
@@ -345,16 +323,16 @@ export const Builder: React.FC<Props> = ({
         </div>
 
         {/* Social Links Accordion */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+        <div className="bg-surface text-text rounded-brutal shadow-brutal border-[3px] border-border overflow-hidden">
           <button
             onClick={() => toggleSection('socials')}
-            className="w-full px-6 py-4 flex justify-between items-center hover:bg-gray-50 transition-colors"
+            className="w-full px-6 py-4 flex justify-between items-center hover:bg-ember-soft hover:text-on-ember-soft transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ember focus-visible:ring-inset"
           >
             <div className="flex items-center gap-3">
-              <h2 className="text-xl font-bold text-gray-900">Social Links</h2>
+              <h2 className="text-xl font-bold text-text">Social Links</h2>
             </div>
             <svg
-              className={`w-6 h-6 text-gray-600 transition-transform duration-200 ${openSections.socials ? 'rotate-180' : ''}`}
+              className={`w-6 h-6 text-text-muted transition-transform duration-200 motion-reduce:transition-none ${openSections.socials ? 'rotate-180' : ''}`}
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -364,47 +342,39 @@ export const Builder: React.FC<Props> = ({
           </button>
           
           <div className={`overflow-hidden transition-all duration-300 ${openSections.socials ? 'max-h-[1000px]' : 'max-h-0'}`}>
-            <div className="px-6 pb-6 space-y-4 border-t border-gray-100">
+            <div className="px-6 pb-6 space-y-4 border-t-[3px] border-border">
               <div className="flex justify-between items-center pt-4">
-                <p className="text-sm text-gray-600">Connect with your audience</p>
-                <button
-                  onClick={addSocial}
-                  className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-semibold transition-colors text-sm"
-                >
+                <p className="text-sm text-text-muted">Connect with your audience</p>
+                <Button size="sm" onClick={addSocial}>
                   + Add Link
-                </button>
+                </Button>
               </div>
               {data.socials.map((social, idx) => (
-                <div key={idx} className="p-5 bg-gray-50 rounded-lg border-2 border-gray-200 space-y-3">
+                <div key={idx} className="p-5 bg-surface text-text rounded-brutal border-[3px] border-border space-y-3">
                   <div className="flex justify-between items-start">
-                    <h3 className="font-semibold text-gray-900 text-lg">Social Profile</h3>
-                    <button
-                      onClick={() => removeSocial(idx)}
-                      className="px-3 py-1 text-red-600 hover:text-white hover:bg-red-600 rounded font-semibold text-sm transition-colors"
-                    >
+                    <h3 className="font-semibold text-text text-lg">Social Profile</h3>
+                    <Button variant="danger" size="sm" onClick={() => removeSocial(idx)}>
                       Remove
-                    </button>
+                    </Button>
                   </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-600 mb-1">Platform</label>
-                    <input
+                  <Field label="Platform" htmlFor={`builder-social-platform-${idx}`}>
+                    <Input
+                      id={`builder-social-platform-${idx}`}
                       type="text"
                       value={social.platform}
                       onChange={(e) => updateSocial(idx, 'platform', e.target.value)}
                       placeholder="e.g., GitHub, LinkedIn, Twitter"
-                      className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
                     />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-600 mb-1">URL</label>
-                    <input
+                  </Field>
+                  <Field label="URL" htmlFor={`builder-social-url-${idx}`}>
+                    <Input
+                      id={`builder-social-url-${idx}`}
                       type="text"
                       value={social.url}
                       onChange={(e) => updateSocial(idx, 'url', e.target.value)}
                       placeholder="https://..."
-                      className="w-full px-4 py-2.5 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
                     />
-                  </div>
+                  </Field>
                 </div>
               ))}
             </div>
@@ -413,26 +383,18 @@ export const Builder: React.FC<Props> = ({
 
         {/* Export Button */}
         <div className="pb-8">
-          <button
-            onClick={onExport}
-            disabled={isExporting}
-            className={`w-full px-6 py-4 rounded-lg font-bold text-lg text-white transition-all shadow-lg ${
-              isExporting
-                ? 'bg-gray-400 cursor-not-allowed'
-                : 'bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 transform hover:scale-[1.02]'
-            }`}
-          >
+          <Button size="lg" onClick={onExport} disabled={isExporting} aria-busy={isExporting} className="w-full">
             {isExporting ? '⏳ Exporting...' : '📦 Export Portfolio'}
-          </button>
+          </Button>
         </div>
 
         {/* Roaster */}
         <div className='pb-8'>
-          <button className='w-full px-6 py-4 rounded-lg font-bold text-lg text-white transition-all shadow-lg bg-gradient-to-r from-yellow-500 to-red-500 hover:from-yellow-600 hover:to-red-600 transform hover:scale-[1.02]'>
+          <Button size="lg" className="w-full">
             <Link to="/roast">
             Roast My Code!
             </Link>
-          </button>
+          </Button>
         </div>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import type { PortfolioData } from "../../types/portfolio";
+import { Button, Field, Input } from "../ui";
 
 interface Props {
   data: PortfolioData;
@@ -11,12 +12,10 @@ export default function SocialsForm({ data, onChange }: Props) {
       <h2 className="font-semibold mb-3">Socials</h2>
 
       {data.socials.map((s, i) => (
-        <div key={i} className="border border-gray-800 p-3 rounded mb-2 space-y-2">
-          <div>
-            <label htmlFor={`social-platform-${i}`} className="block text-xs text-gray-400 mb-1">Platform</label>
-            <input
+        <div key={i} className="border-[3px] border-border bg-surface text-text p-3 rounded-brutal mb-2 space-y-2">
+          <Field label="Platform" htmlFor={`social-platform-${i}`}>
+            <Input
               id={`social-platform-${i}`}
-              className="input w-full bg-zinc-900 border border-gray-800 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="e.g. GitHub"
               value={s.platform}
               onChange={(e) => {
@@ -25,12 +24,10 @@ export default function SocialsForm({ data, onChange }: Props) {
                 onChange({ ...data, socials });
               }}
             />
-          </div>
-          <div>
-            <label htmlFor={`social-url-${i}`} className="block text-xs text-gray-400 mb-1">URL</label>
-            <input
+          </Field>
+          <Field label="URL" htmlFor={`social-url-${i}`}>
+            <Input
               id={`social-url-${i}`}
-              className="input w-full bg-zinc-900 border border-gray-800 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="https://..."
               value={s.url}
               onChange={(e) => {
@@ -39,12 +36,12 @@ export default function SocialsForm({ data, onChange }: Props) {
                 onChange({ ...data, socials });
               }}
             />
-          </div>
+          </Field>
         </div>
       ))}
 
-      <button
-        className="btn px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-blue-500"
+      <Button
+        variant="secondary"
         onClick={() =>
           onChange({
             ...data,
@@ -53,7 +50,7 @@ export default function SocialsForm({ data, onChange }: Props) {
         }
       >
         Add Social
-      </button>
+      </Button>
     </section>
   );
 }

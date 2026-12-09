@@ -1,4 +1,5 @@
 import type { PortfolioData } from "../../types/portfolio";
+import { Button, Field, Input, Textarea } from "../ui";
 
 interface Props {
   data: PortfolioData;
@@ -11,12 +12,10 @@ export default function ProjectsForm({ data, onChange }: Props) {
       <h2 className="font-semibold mb-3">Projects</h2>
 
       {data.projects.map((p, i) => (
-        <div key={i} className="border border-gray-800 p-3 rounded mb-2 space-y-2">
-          <div>
-            <label htmlFor={`project-title-${i}`} className="block text-xs text-gray-400 mb-1">Project Title</label>
-            <input
+        <div key={i} className="border-[3px] border-border bg-surface text-text p-3 rounded-brutal mb-2 space-y-2">
+          <Field label="Project Title" htmlFor={`project-title-${i}`}>
+            <Input
               id={`project-title-${i}`}
-              className="input w-full bg-zinc-900 border border-gray-800 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="Title"
               value={p.title}
               onChange={(e) => {
@@ -25,12 +24,10 @@ export default function ProjectsForm({ data, onChange }: Props) {
                 onChange({ ...data, projects });
               }}
             />
-          </div>
-          <div>
-            <label htmlFor={`project-desc-${i}`} className="block text-xs text-gray-400 mb-1">Project Description</label>
-            <textarea
+          </Field>
+          <Field label="Project Description" htmlFor={`project-desc-${i}`}>
+            <Textarea
               id={`project-desc-${i}`}
-              className="input w-full bg-zinc-900 border border-gray-800 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="Description"
               value={p.description}
               onChange={(e) => {
@@ -39,12 +36,12 @@ export default function ProjectsForm({ data, onChange }: Props) {
                 onChange({ ...data, projects });
               }}
             />
-          </div>
+          </Field>
         </div>
       ))}
 
-      <button
-        className="btn px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-blue-500"
+      <Button
+        variant="secondary"
         onClick={() =>
           onChange({
             ...data,
@@ -53,7 +50,7 @@ export default function ProjectsForm({ data, onChange }: Props) {
         }
       >
         Add Project
-      </button>
+      </Button>
     </section>
   );
 }

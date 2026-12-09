@@ -1,5 +1,6 @@
 import type { PortfolioData } from "../../types/portfolio";
 import { useState } from "react";
+import { Badge, Button, Field, Input } from "../ui";
 
 interface Props {
   data: PortfolioData;
@@ -13,18 +14,16 @@ export default function SkillsForm({ data, onChange }: Props) {
     <section className="space-y-4">
       <h2 className="font-semibold mb-3">Skills</h2>
 
-      <div>
-        <label htmlFor="skill-input" className="block text-sm text-gray-400 mb-1">Add Skill</label>
+      <Field label="Add Skill" htmlFor="skill-input">
         <div className="flex gap-2">
-          <input
+          <Input
             id="skill-input"
-            className="input flex-1 bg-zinc-900 border border-gray-800 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="flex-1"
             placeholder="e.g. React, TypeScript"
             value={skill}
             onChange={(e) => setSkill(e.target.value)}
           />
-          <button
-            className="btn px-4 py-2 bg-white text-black rounded text-sm font-semibold hover:bg-gray-200 transition focus:outline-none focus:ring-2 focus:ring-blue-500"
+          <Button
             onClick={() => {
               if (!skill.trim()) return;
               onChange({ ...data, skills: [...data.skills, skill.trim()] });
@@ -32,15 +31,15 @@ export default function SkillsForm({ data, onChange }: Props) {
             }}
           >
             Add
-          </button>
+          </Button>
         </div>
-      </div>
+      </Field>
 
       <div className="flex flex-wrap gap-2 mt-3">
         {data.skills.map((s, i) => (
-          <span key={i} className="px-3 py-1 bg-zinc-800 rounded text-xs text-gray-200">
+          <Badge key={i} variant="secondary">
             {s}
-          </span>
+          </Badge>
         ))}
       </div>
     </section>

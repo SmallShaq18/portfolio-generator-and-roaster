@@ -11,7 +11,7 @@ interface Props {
 
 export default function PortfolioForm({ data, onChange }: Props) {
   return (
-    <div className="p-6 space-y-8 overflow-y-auto border-r">
+    <div className="p-6 space-y-8 overflow-y-auto border-r-[3px] border-border bg-bg text-text">
       <BioForm data={data} onChange={onChange} />
       <SkillsForm data={data} onChange={onChange} />
       <ProjectsForm data={data} onChange={onChange} />
