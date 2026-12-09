@@ -52,11 +52,13 @@ describe('Roast Quota Protection (U1) Tests', () => {
     });
 
     const mockAIResponse = {
+      tone: 'professional',
+      scores: { overall: 8, readability: 8, security: 9 },
+      burns: ['Test observation'],
+      fixes: [],
+      verdict: 'Test verdict',
       summary: 'Turnstile passed',
-      cringeScore: 2,
       positives: ['Good'],
-      issues: [],
-      priorities: []
     };
 
     // Second fetch call is Groq API

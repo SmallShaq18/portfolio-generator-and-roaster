@@ -26,6 +26,7 @@ export interface RoastIssue {
 
 export interface RoastResponse {
   tone: RoastTone;
+  source: "groq" | "rule-based";
   scores: RoastScore;
   burns: string[];
   fixes: RoastFix[];
@@ -59,7 +60,7 @@ export const structuredRoastSchema = z.object({
     overall: z.number().min(1).max(10),
     readability: z.number().min(1).max(10),
     security: z.number().min(1).max(10),
-  }).optional().default({ overall: 7, readability: 7, security: 8 }),
+  }),
   burns: z.array(z.string()).max(5).default([]),
   fixes: z.array(z.object({
     title: z.string(),
@@ -72,7 +73,10 @@ export const structuredRoastSchema = z.object({
   verdict: z.string().optional(),
   summary: z.string().optional(),
   positives: z.array(z.string()).optional(),
-});
+}).refine(
+  data => data.burns.length > 0 || data.fixes.length > 0 || Boolean(data.verdict || data.summary),
+  { message: "AI response must contain review content" }
+);
 
 function detectLanguage(code: string): string {
   if (/import\s+React|const.*useState|<\/\w+>/.test(code)) return "jsx/tsx";
@@ -250,6 +254,7 @@ export function roastCode(input: RoastInput): RoastResponse {
 
   return {
     tone,
+    source: "rule-based",
     scores,
     burns: burns.length > 0 ? burns : ["Code structure is clean and well-maintained."],
     fixes: fixes.length > 0 ? fixes : [{ title: "Maintain quality", description: "Keep up the great work!", severity: "low", beforeSnippet: "// clean code", afterSnippet: "// clean code" }],
@@ -269,6 +274,7 @@ export async function roastCodeWithAI(input: RoastInput, apiKey?: string): Promi
   const key = apiKey || (typeof globalThis !== 'undefined' && (globalThis as any).process?.env?.GROQ_API_KEY);
 
   if (!key) {
+    console.warn(JSON.stringify({ event: 'roast_ai_fallback', reason: 'missing_api_key' }));
     return roastCode(input);
   }
 
@@ -344,6 +350,11 @@ No markdown, no code blocks, ONLY the JSON object.`;
     clearTimeout(timeoutId);
 
     if (!response.ok) {
+      console.warn(JSON.stringify({
+        event: 'roast_ai_fallback',
+        reason: 'http_error',
+        status: response.status
+      }));
       return roastCode(input);
     }
 
@@ -351,6 +362,7 @@ No markdown, no code blocks, ONLY the JSON object.`;
     const rawContent = data.choices?.[0]?.message?.content;
 
     if (!rawContent) {
+      console.warn(JSON.stringify({ event: 'roast_ai_fallback', reason: 'empty_response' }));
       return roastCode(input);
     }
 
@@ -362,12 +374,14 @@ No markdown, no code blocks, ONLY the JSON object.`;
         const cleaned = rawContent.replace(/```json|```/g, '').trim();
         parsed = JSON.parse(cleaned);
       } catch {
+        console.warn(JSON.stringify({ event: 'roast_ai_fallback', reason: 'invalid_json' }));
         return roastCode(input);
       }
     }
 
     const validation = structuredRoastSchema.safeParse(parsed);
     if (!validation.success) {
+      console.warn(JSON.stringify({ event: 'roast_ai_fallback', reason: 'invalid_schema' }));
       return roastCode(input);
     }
 
@@ -386,6 +400,7 @@ No markdown, no code blocks, ONLY the JSON object.`;
 
     return {
       tone: validData.tone || tone,
+      source: "groq",
       scores,
       burns,
       fixes: validData.fixes || [],
@@ -401,7 +416,10 @@ No markdown, no code blocks, ONLY the JSON object.`;
     };
   } catch (err: any) {
     clearTimeout(timeoutId);
-    console.error('Groq fetch exception:', err?.message || err);
+    console.warn(JSON.stringify({
+      event: 'roast_ai_fallback',
+      reason: err?.name === 'AbortError' ? 'timeout' : 'request_exception'
+    }));
     return roastCode(input);
   }
 }

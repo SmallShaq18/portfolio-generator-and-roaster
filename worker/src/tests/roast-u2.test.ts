@@ -45,6 +45,8 @@ describe('Structured Roast and Tones (U2) Tests', () => {
     });
 
     expect(res.status).toBe(200);
+    const json = await res.json() as any;
+    expect(json.source).toBe('groq');
     expect(capturedSystemPrompt).toContain('Salty sea captain');
   });
 
@@ -66,6 +68,7 @@ describe('Structured Roast and Tones (U2) Tests', () => {
 
     expect(res.status).toBe(200);
     const json = await res.json() as any;
+    expect(json.source).toBe('rule-based');
     expect(json.scores).toBeDefined();
     expect(json.burns).toBeDefined();
   });
@@ -88,6 +91,7 @@ describe('Structured Roast and Tones (U2) Tests', () => {
 
     expect(res.status).toBe(200);
     const json = await res.json() as any;
+    expect(json.source).toBe('rule-based');
     expect(json.scores).toBeDefined();
     expect(json.verdict).toBeDefined();
   });

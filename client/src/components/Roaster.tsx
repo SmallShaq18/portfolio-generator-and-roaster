@@ -24,6 +24,7 @@ interface RoastIssue {
 
 interface RoastResponse {
   tone: "professional" | "sarcastic" | "pirate" | "poet";
+  source?: "groq" | "rule-based";
   scores: RoastScore;
   burns: string[];
   fixes: RoastFix[];
@@ -505,6 +506,12 @@ ${roastData.verdict || roastData.summary}
         {/* Result */}
         {roast && !isLoading && (
           <div className="space-y-8 border-t border-gray-900 pt-8">
+            {roast.source === "rule-based" && (
+              <p role="status" aria-live="polite" className="rounded border border-yellow-800 bg-yellow-950/40 p-3 text-sm text-yellow-200">
+                AI review was unavailable for this request, so this is a basic rule-based review.
+              </p>
+            )}
+
             {/* Scores & Verdict */}
             <div className="bg-zinc-950 border border-gray-800 rounded-lg p-6 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">

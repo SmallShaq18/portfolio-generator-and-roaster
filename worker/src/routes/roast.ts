@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { roastCode, roastCodeWithAI, RoastInput } from '../services/roastService';
+import { roastCode, roastCodeWithAI, RoastInput, RoastResponse } from '../services/roastService';
 import { fetchGitHubProfile, fetchPortfolioUrl } from '../services/fetchService';
 import { rateLimitMiddleware } from '../middleware/rateLimit';
 
@@ -136,7 +136,7 @@ roastRouter.post('/', rateLimitMiddleware('roast'), async (c) => {
       durationMs: Date.now() - start
     }));
 
-    let response;
+    let response: RoastResponse;
     if (dailyCapHit) {
       response = roastCode(resolvedInput);
       console.log(JSON.stringify({
@@ -152,10 +152,15 @@ roastRouter.post('/', rateLimitMiddleware('roast'), async (c) => {
         console.log(JSON.stringify({
           route: '/api/roast',
           status: 200,
-          result: 'ai_success',
+          result: response.source === 'groq' ? 'ai_success' : 'fallback_success',
           durationMs: Date.now() - start
         }));
       } catch (aiError) {
+        console.warn(JSON.stringify({
+          route: '/api/roast',
+          result: 'fallback_success',
+          reason: 'request_exception'
+        }));
         console.log(JSON.stringify({
           route: '/api/roast',
           status: 200,
