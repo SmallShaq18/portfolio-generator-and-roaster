@@ -54,19 +54,14 @@ separate, explicitly approved task is created.
 - **Status**: Completed
 - **Evidence**: vitest-axe suite clean on all pages (landing, privacy, 404, roast, builder, all 3 preview templates); fixed button-name (preview theme switch), nested-interactive (Builder roast link), duplicate landmark (landing footer -> div), duplicate banner (builder header -> div). Structural tests: single main/banner/contentinfo per route, heading order without skips, focus moves to `<main>` after route change (`ScrollToTop`, reduced-motion aware), roast results focus already handled in Roaster. Token contrast computed from CSS vars: all text pairs pass WCAG AA in dark and light (min success-text on soft 6.37:1). Playwright screenshots at 320/375/768/1024/1440 for all 5 routes in docs/design/screenshots/ — no horizontal overflow anywhere. Perf: builder and roaster (incl. roast-card code) lazy-loaded; main JS 307.30 kB -> 252.75 kB (gzip 92.31 -> 79.62), builder chunk 32.57 kB, roaster chunk 20.37 kB on demand. Removed dead components (TemplateTabs, ThemeToggle, Dialog, Toast, Select, generateReadme util) and unused react-router-dom dependency (imports aligned to react-router). Tests 53/53 passed; build passed; lint shows the same 4 pre-existing problems, none in UI5 files.
 - **Outstanding Tasks**: None — UI5 completed
-- **Exact next action**: Begin UI6 — Finishing touches
+- **Exact next action**: UI6 completed (see below)
 
 ## UI6: Finishing touches
 
-- **Status**: Pending
-- **Evidence**: No UI rewrite finishing-touch changes have been made.
-- **Outstanding Tasks**:
-  - Add or refine final UI details, metadata, Open Graph details, favicon
-    assets, security headers, README documentation, and CI checks as
-    appropriate.
-  - Verify that assets and documentation comply with the project rules and do
-    not expose secrets or introduce unapproved services.
-- **Exact next action**: Begin after UI5 evidence is recorded.
+- **Status**: Completed
+- **Evidence**: index.html metadata (title, description, canonical, Open Graph + Twitter cards, theme-color, favicon set, web manifest); SVG icons + 1200x630 OG image authored from SVG (no licensed assets) and visually verified. Security headers in client/vercel.json (Vercel host): CSP allowing self, https://*.workers.dev + localhost:8787 connect, and Turnstile origins https://challenges.cloudflare.com for script/frame/connect per official Cloudflare CSP docs (fetched 2026-12-10); X-Content-Type-Options, Referrer-Policy, Permissions-Policy, HSTS, frame-ancestors 'none'. CSP requires style-src 'unsafe-inline' due to dynamic React inline styles in templates — reported. robots.txt + sitemap.xml added. README.md written (architecture, env table names-only, setup, tests, deploy, compliance, known limitations incl. approximate KV counter and rate-limiter behavior). GitHub Actions CI (.github/workflows/ci.yml): client lint/build/test + worker typecheck/test, npm ci, no deploy, no secrets. Validation: client build passed (all assets in dist), client tests 53/53, worker typecheck clean + 23/23 tests; lint shows same 4 pre-existing problems. Placeholders inventoried for owner: [Operator name], [Contact email], production domain (example origin in index.html/robots/sitemap), production Turnstile sitekey + api.js loader (widget div exists but script never loaded — pre-existing gap), exact Worker origin to tighten CSP wildcard.
+- **Outstanding Tasks**: None — UI6 completed
+- **Exact next action**: Begin UI7 — Final verification
 
 ## UI7: Final verification
 

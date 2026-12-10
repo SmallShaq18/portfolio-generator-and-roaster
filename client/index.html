@@ -4,12 +4,35 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="192x192" href="/icons/icon-192.svg" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preload" href="/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/BricolageGrotesque.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
-    <title>Portfolio Generator - Create Your Professional Portfolio</title>
-    <meta name="description" content="Build and export beautiful portfolio websites with real-time preview" />
+    <meta name="theme-color" content="#14110F" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFF8E7" media="(prefers-color-scheme: light)" />
+    <title>Portfolio Roaster — Build a portfolio, then roast some code</title>
+    <meta name="description" content="Generate a portfolio website you own as a ZIP download, and get honest AI feedback on your code — paste any language, pick a tone, get specific issues and fixes." />
+    <!-- TODO(domain): replace example origin with the production domain once set -->
+    <link rel="canonical" href="https://portfolio-roaster.example.com/" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Portfolio Roaster" />
+    <meta property="og:title" content="Portfolio Roaster — Build a portfolio, then roast some code" />
+    <meta property="og:description" content="Generate a portfolio website you own as a ZIP download, and get honest AI feedback on your code." />
+    <meta property="og:url" content="https://portfolio-roaster.example.com/" />
+    <meta property="og:image" content="https://portfolio-roaster.example.com/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portfolio Roaster — build your portfolio, then get your code roasted. Sample roast card with cringe score 8/10." />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Portfolio Roaster — Build a portfolio, then roast some code" />
+    <meta name="twitter:description" content="Generate a portfolio website you own as a ZIP download, and get honest AI feedback on your code." />
+    <meta name="twitter:image" content="https://portfolio-roaster.example.com/og-image.svg" />
+    <meta name="twitter:image:alt" content="Portfolio Roaster — build your portfolio, then get your code roasted. Sample roast card with cringe score 8/10." />
   </head>
   <body>
     <div id="root"></div>
