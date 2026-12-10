@@ -390,11 +390,12 @@ export const Builder: React.FC<Props> = ({
 
         {/* Roaster */}
         <div className='pb-8'>
-          <Button size="lg" className="w-full">
-            <Link to="/roast">
+          <Link
+            to="/roast"
+            className="inline-flex w-full items-center justify-center gap-2 px-8 py-3 text-lg min-h-12 font-bold border-[3px] border-border rounded-brutal shadow-brutal select-none bg-ember text-on-ember hover:bg-ember-soft transition-[transform,box-shadow] duration-75 motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:translate-x-[3px] active:translate-y-[3px] active:shadow-brutal-sm"
+          >
             Roast My Code!
-            </Link>
-          </Button>
+          </Link>
         </div>
       </div>
     </div>

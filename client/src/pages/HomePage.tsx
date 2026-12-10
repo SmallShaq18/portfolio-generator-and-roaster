@@ -197,7 +197,7 @@ function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 px-6 border-t border-border flex justify-between items-center max-w-6xl mx-auto text-sm text-text-muted">
+      <div className="py-8 px-6 border-t border-border flex justify-between items-center max-w-6xl mx-auto text-sm text-text-muted">
         <div>Built by Shaq with React + Tailwind.</div>
         <div>
           <Link
@@ -207,7 +207,7 @@ function LandingPage() {
             Privacy Notice
           </Link>
         </div>
-      </footer>
+      </div>
     </div>
   );
 }

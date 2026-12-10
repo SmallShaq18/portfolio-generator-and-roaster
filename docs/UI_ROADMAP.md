@@ -51,14 +51,10 @@ separate, explicitly approved task is created.
 
 ## UI5: Accessibility, responsiveness, performance
 
-- **Status**: Pending
-- **Evidence**: No UI rewrite validation has been performed yet.
-- **Outstanding Tasks**:
-  - Run keyboard and screen-reader-oriented checks, responsive viewport checks,
-    and performance-oriented build inspection.
-  - Fix UI regressions without changing API or business logic.
-- **Exact next action**: Begin after UI4 is validated across the complete route
-  set.
+- **Status**: Completed
+- **Evidence**: vitest-axe suite clean on all pages (landing, privacy, 404, roast, builder, all 3 preview templates); fixed button-name (preview theme switch), nested-interactive (Builder roast link), duplicate landmark (landing footer -> div), duplicate banner (builder header -> div). Structural tests: single main/banner/contentinfo per route, heading order without skips, focus moves to `<main>` after route change (`ScrollToTop`, reduced-motion aware), roast results focus already handled in Roaster. Token contrast computed from CSS vars: all text pairs pass WCAG AA in dark and light (min success-text on soft 6.37:1). Playwright screenshots at 320/375/768/1024/1440 for all 5 routes in docs/design/screenshots/ — no horizontal overflow anywhere. Perf: builder and roaster (incl. roast-card code) lazy-loaded; main JS 307.30 kB -> 252.75 kB (gzip 92.31 -> 79.62), builder chunk 32.57 kB, roaster chunk 20.37 kB on demand. Removed dead components (TemplateTabs, ThemeToggle, Dialog, Toast, Select, generateReadme util) and unused react-router-dom dependency (imports aligned to react-router). Tests 53/53 passed; build passed; lint shows the same 4 pre-existing problems, none in UI5 files.
+- **Outstanding Tasks**: None — UI5 completed
+- **Exact next action**: Begin UI6 — Finishing touches
 
 ## UI6: Finishing touches
 

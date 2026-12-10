@@ -34,8 +34,10 @@ export const Preview: React.FC<Props> = ({ data, template, theme, onTemplateChan
       <div className="bg-white border-b border-gray-200 px-6 py-4">
         <div className="flex justify-between items-center">
           {/* Template Tabs */}
-          <div className="flex gap-2">
+          <div className="flex gap-2" role="group" aria-label="Preview template">
             <button
+              type="button"
+              aria-pressed={template === 'minimal'}
               onClick={() => onTemplateChange('minimal')}
               className={`px-3 py-1 md:px-6 md:py-2.5 font-semibold rounded-lg transition-all ${
                 template === 'minimal'
@@ -46,6 +48,8 @@ export const Preview: React.FC<Props> = ({ data, template, theme, onTemplateChan
               Minimal
             </button>
             <button
+              type="button"
+              aria-pressed={template === 'modern'}
               onClick={() => onTemplateChange('modern')}
               className={`px-3 py-1 md:px-6 md:py-2.5 font-semibold rounded-lg transition-all ${
                 template === 'modern'
@@ -56,6 +60,8 @@ export const Preview: React.FC<Props> = ({ data, template, theme, onTemplateChan
               Modern
             </button>
             <button
+              type="button"
+              aria-pressed={template === 'creative'}
               onClick={() => onTemplateChange('creative')}
               className={`px-3 py-1 md:px-6 md:py-2.5 font-semibold rounded-lg transition-all ${
                 template === 'creative'
@@ -70,18 +76,22 @@ export const Preview: React.FC<Props> = ({ data, template, theme, onTemplateChan
           {/* Theme Toggle */}
           <div className="flex items-center ml-5 md:ml-0 gap-3">
             <button
+              type="button"
+              role="switch"
+              aria-checked={theme === 'dark'}
+              aria-label={`Preview theme: ${theme}. Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
               onClick={() => onThemeChange(theme === 'light' ? 'dark' : 'light')}
-              className={`relative w-14 h-7 rounded-full transition-colors ${
+              className={`relative min-w-11 min-h-11 w-14 h-7 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ember focus-visible:ring-offset-2 focus-visible:ring-offset-bg ${
                 theme === 'dark' ? 'bg-gray-800' : 'bg-slate-400'
               }`}
             >
-              <div
-                className={`absolute top-1 left-1 w-5 h-5 bg-white rounded-full transition-transform ${
+              <span aria-hidden="true"
+                className={`absolute top-1 left-1 w-5 h-5 bg-white rounded-full transition-transform pointer-events-none ${
                   theme === 'dark' ? 'transform translate-x-7' : ''
                 }`}
               />
             </button>
-            <span className="text-sm font-medium text-gray-700 w-12">
+            <span aria-hidden="true" className="text-sm font-medium text-gray-700 w-12">
               {theme === 'light' ? '☀️' : '🌙'}
             </span>
           </div>

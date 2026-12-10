@@ -2,8 +2,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
-  Alert, Badge, Button, Card, Dialog, Field, Input, Mascot, RadioGroup,
-  ScoreBar, Select, Skeleton, Tabs, Textarea, Toast,
+  Alert, Badge, Button, Card, Field, Input, Mascot, RadioGroup,
+  ScoreBar, Skeleton, Tabs, Textarea,
 } from '../index';
 
 describe('Button', () => {
@@ -36,14 +36,6 @@ describe('Input/Textarea/Field', () => {
   it('textarea renders', () => {
     render(<Field label="About" htmlFor="about-x"><Textarea id="about-x" /></Field>);
     expect(screen.getByLabelText('About')).toBeInTheDocument();
-  });
-  it('select renders options', () => {
-    render(
-      <Field label="Tone" htmlFor="tone-x">
-        <Select id="tone-x" defaultValue="professional"><option value="professional">Professional</option></Select>
-      </Field>,
-    );
-    expect(screen.getByLabelText('Tone')).toHaveValue('professional');
   });
 });
 
@@ -95,26 +87,5 @@ describe('Tabs', () => {
     await userEvent.keyboard('{ArrowRight}');
     expect(onChange).toHaveBeenCalledWith('url');
     expect(screen.getByRole('tabpanel')).toHaveTextContent('Panel');
-  });
-});
-
-describe('Dialog', () => {
-  it('closes on Escape and restores focus', async () => {
-    const onClose = vi.fn();
-    render(<><button>Opener</button><Dialog open onClose={onClose} title="Confirm"><p>Body</p><Button>OK</Button></Dialog></>);
-    expect(screen.getByRole('dialog', { name: 'Confirm' })).toBeInTheDocument();
-    await userEvent.keyboard('{Escape}');
-    expect(onClose).toHaveBeenCalled();
-  });
-  it('does not render when closed', () => {
-    render(<Dialog open={false} onClose={() => {}} title="Hidden"><p>x</p></Dialog>);
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  });
-});
-
-describe('Toast', () => {
-  it('error toast uses alert role', () => {
-    render(<Toast variant="error" message="Boom" />);
-    expect(screen.getByRole('alert')).toHaveTextContent('Boom');
   });
 });
