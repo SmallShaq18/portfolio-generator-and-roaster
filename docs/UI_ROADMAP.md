@@ -19,14 +19,14 @@ separate, explicitly approved task is created.
 - **Status**: Completed
 - **Evidence**: UI0_DESIGN_BRIEF.md committed with design system decisions, color tokens, typography, controls, focus states, keyboard navigation, responsive breakpoints, and compliance requirements
 - **Outstanding Tasks**: None — design brief approved and committed
-- **Exact next action**: UI1 already completed (reskin portfolio builder in commit 668b9c8); proceed to UI4
+- **Exact next action**: UI1 completed in commit ddfabf5 (layout shell, base components, theme)
 
 ## UI1: Layout shell, navigation, routing, mascot
 
 - **Status**: Completed
-- **Evidence**: Commit 668b9c8 "feat(ui): reskin portfolio builder" includes layout shell updates, navigation refinements, and mascot integration with accessibility improvements (41 passed tests including label/aria/focus + handler-preservation; build passed; lint same 4 pre-existing problems)
-- **Outstanding Tasks**: None — UI1 completed with portfolio builder reskin
-- **Exact next action**: UI2 already completed
+- **Evidence**: Commit ddfabf5 "feat(ui): layout shell, base components, theme" — AppShell/Header/Footer/SkipLink, base ui/ components (Button, Input, Card, Tabs, Mascot, etc.), lib/theme provider, design tokens, self-hosted OFL fonts, favicon/mascot assets, vitest/testing-library dev-deps, plus shell/ui tests. Note: this work was implemented in a prior session but sat uncommitted in the worktree while UI2/UI3 commits already depended on it; committed retroactively on 2026-12-10 to make HEAD build from a clean checkout.
+- **Outstanding Tasks**: None — UI1 completed
+- **Exact next action**: UI2 completed in commit ec4792a
 
 ## UI2: Roaster page (input, tone, results, card)
 
