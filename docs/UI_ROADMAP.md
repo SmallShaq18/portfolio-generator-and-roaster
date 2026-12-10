@@ -65,10 +65,78 @@ separate, explicitly approved task is created.
 
 ## UI7: Final verification
 
-- **Status**: Pending
+- **Status**: Paused — superseded on 2026-12-10 by owner redirect to a simpler
+  UI direction (see UI8). UI7 is **not** cancelled, but it must not resume
+  until the simple-direction rollout (UI8 onward) is approved page by page.
 - **Evidence**: Final UI rewrite verification has not started.
 - **Outstanding Tasks**:
   - Run the agreed client build, lint, test, and route/interaction checks.
   - Confirm every existing feature remains available and document any
     unverified deployment-only checks.
-- **Exact next action**: Run final verification after UI6 is committed.
+- **Exact next action**: Do not start UI7 yet. Wait for owner approval of the
+  UI8 landing-page preview, then follow the UI8 next action below.
+
+## UI8: Simple landing page pilot (owner redirect: "too bold and chaotic")
+
+- **Status**: Implemented + tested + deployed to **Vercel preview only**.
+  Owner confirmation pending — this stage is **not** approved for production
+  and must not be marked "deployed" (production) until the owner says so.
+- **Owner-approved scope (2026-12-10)**: one page only (`/` landing), minimal
+  styling with small brand accents, smaller type and fewer/bolder sections
+  removed, Vercel **preview** deploy (not production). API and business
+  logic frozen, as for all UI stages.
+- **Evidence**:
+  - Code: commit `7a7080c` "feat(ui): simplify landing page — calm minimal
+    layout" on branch `feature/ui-rewrite`, pushed to origin. Only file
+    changed: `client/src/pages/HomePage.tsx` (62 insertions, 193 deletions).
+    Removed: full-screen hero, mascot/roast illustration, numbered
+    "how it works" cards, duplicate CTA sections, page-local footer.
+    Kept: both CTAs (`/generator`, `/roast`), `section`/`aria-labelledby`
+    structure, ember (`--color-ember`) only as small accents (status dot,
+    link underlines, primary CTA, list markers), focus-visible rings.
+  - Build (run from `client/`): `npm run build` passed — `✓ built in 7.99s`,
+    main JS 249.36 kB, CSS 48.42 kB.
+  - Tests (from `client/`): `npm test` — **53/53 passed** (7 files), including
+    axe + structural landmark/heading checks on the landing page.
+  - Lint (from `client/`): same 4 pre-existing problems as UI6
+    (3 errors, 1 warning in `Header.tsx`, `lib/theme.tsx`,
+    `PortfolioBuilder.tsx`); none in `HomePage.tsx`.
+  - Visual: Playwright screenshot at 1440px verified locally — calm single
+    column, no horizontal overflow (`overflowX: false`).
+  - Preview deploy: `https://portfolio-generator-and-roaster-19gb9h2zs.vercel.app`
+    — `vercel inspect` reported `target: preview`, `status: Ready`.
+    Vercel Deployment Protection is enabled: unauthenticated fetches redirect
+    to Vercel login, so served HTML was **not** verified anonymously
+    (mark that check unverified, not passed).
+- **Outstanding Tasks**:
+  - **Owner review of the preview above — BLOCKING.** Do not proceed to other
+    pages until the owner confirms or requests changes.
+  - Decide whether the shared shell is calmed next: `Header.tsx` /
+    `Footer.tsx` (3px borders, ember pill nav, hard `shadow-brutal`) still
+    clash with the calm landing page (see screenshot evidence in session).
+    Shell changes affect every route, so they need explicit owner approval.
+  - Only after landing approval: simplify remaining pages one at a time
+    (`/roast`, `/generator`, privacy, 404), one stage per commit, repeating
+    build/lint/test evidence each time.
+  - Production promotion (merge/push to production) only on explicit owner
+    instruction in that message — never to `main` without it.
+- **Exact next action for a new session**: (1) Read `CLAUDE.md`,
+  `docs/COMPLIANCE_RULES.md`, this file; run `git branch --show-current` and
+  `git status` — must be `feature/ui-rewrite`, clean tree. (2) Summarize
+  phase/UI8 status to the owner and **wait for approval of the preview**;
+  do not edit other pages yet.
+- **Deploy gotchas (learned 2026-12-10, verified)**:
+  - Always run client commands from `client/` (`cd client; npm run build`).
+    Running `npm run build` at repo root uses the root `tsconfig.json`,
+    fails with JSX/TS errors, and emits stray `.js` files across the tree —
+    if that happens, delete the untracked `.js`/`tsbuildinfo` artifacts.
+  - Vercel project `portfolio-generator-and-roaster` (linked in
+    `client/.vercel/project.json`) has Root Directory `client`, so deploy
+    from the **repo root**:
+    `npx vercel deploy --yes --project portfolio-generator-and-roaster --non-interactive`
+    (no `--prod`). Running from inside `client/` fails with
+    "specified Root Directory client does not exist". CLI 68.x has no
+    `--preview` flag; a deploy without `--prod` is a preview.
+  - `vercel inspect <url>` prints `target`/`status` — use it as deploy
+    evidence; `vercel curl <url>` is needed to verify content behind
+    Deployment Protection.
