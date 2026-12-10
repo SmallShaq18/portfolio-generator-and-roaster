@@ -93,6 +93,23 @@ separate, explicitly approved task is created.
   https://portfolio-generator-and-roaster-md3mldmqc.vercel.app
   (`vercel inspect`: target=preview, status=Ready). Supersedes the
   `7a7080c` preview below. Owner confirmation still pending.
+- **Revision 2 (2026-12-10, same day)**: owner approved the B/W direction
+  ("looks better") with corrections: (a) dark background totally pure black;
+  (b) minimal nav bar — shadows/boxes on nav items too big. Committed as
+  `c5bc603`: dark tokens `--color-bg:#000000` (was `#14110F`), surface
+  `#0A0A0A`, text/border `#FAFAFA`, muted `#A3A3A3`; light mode unchanged.
+  `Header.tsx`: removed 3px borders, `shadow-brutal*`, ember pill active
+  state, mascot; plain text nav (active = underline only), 1px
+  `border-b`, `max-w-6xl` to match pages; theme toggle + mobile menu logic
+  and aria preserved (menu now thin-bordered `bg-bg`, no shadow).
+  `Footer.tsx`: 1px top border, plain underlined privacy link. Evidence:
+  build passed; tests 53/53; lint on changed files shows only the
+  pre-existing `react-hooks/set-state-in-effect` error in `Header.tsx`
+  (logic intentionally untouched). Dark-mode screenshot verified:
+  computed `--color-bg` = `#000000`, body `rgb(0,0,0)`, no overflow.
+  Preview: https://portfolio-generator-and-roaster-2kgexhgmw.vercel.app
+  (target=preview, status=Ready). Supersedes the `md3mldmqc` preview.
+  Owner confirmation of this revision still pending.
 - **Owner-approved scope (2026-12-10)**: one page only (`/` landing), minimal
   styling with small brand accents, smaller type and fewer/bolder sections
   removed, Vercel **preview** deploy (not production). API and business
@@ -124,10 +141,11 @@ separate, explicitly approved task is created.
 - **Outstanding Tasks**:
   - **Owner review of the preview above — BLOCKING.** Do not proceed to other
     pages until the owner confirms or requests changes.
-  - Decide whether the shared shell is calmed next: `Header.tsx` /
-    `Footer.tsx` (3px borders, ember pill nav, hard `shadow-brutal`) still
-    clash with the calm landing page (see screenshot evidence in session).
-    Shell changes affect every route, so they need explicit owner approval.
+  - ~~Decide whether to calm the shared shell~~ — **done in revision 2
+    above** (`c5bc603`): `Header.tsx`/`Footer.tsx` are now minimal B/W with
+    1px borders and no shadows. Remaining shell note: `--color-shadow` /
+    `shadow-brutal*` tokens still exist for other components (builder,
+    roaster, cards) — they are calmed only when those pages are rolled out.
   - Only after landing approval: simplify remaining pages one at a time
     (`/roast`, `/generator`, privacy, 404), one stage per commit, repeating
     build/lint/test evidence each time.
