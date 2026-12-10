@@ -110,6 +110,17 @@ separate, explicitly approved task is created.
   Preview: https://portfolio-generator-and-roaster-2kgexhgmw.vercel.app
   (target=preview, status=Ready). Supersedes the `md3mldmqc` preview.
   Owner confirmation of this revision still pending.
+- **Revision 3 (2026-12-10, same day)**: owner approved revision 2
+  ("nice nice") with one correction: too many horizontal lines separating
+  landing sections. Committed as `f52f0b6`: removed all section
+  bottom-borders and the 5 tool/step top-borders from `HomePage.tsx`
+  (8 insertions, 8 deletions); sections are now separated by spacing and
+  typography only. Header/footer 1px hairlines kept. Evidence: build
+  passed; tests 53/53; full-page dark screenshot verified (no divider
+  lines in page body, no overflow). Preview:
+  https://portfolio-generator-and-roaster-b3nly57dg.vercel.app
+  (target=preview, status=Ready). Supersedes the `2kgexhgmw` preview.
+  Owner confirmation of this revision still pending.
 - **Owner-approved scope (2026-12-10)**: one page only (`/` landing), minimal
   styling with small brand accents, smaller type and fewer/bolder sections
   removed, Vercel **preview** deploy (not production). API and business
