@@ -1,5 +1,39 @@
 # UI Rewrite Roadmap
 
+## ▶ RESUME HERE (new session — read this first)
+
+- **Branch**: `feature/ui-rewrite` (never commit to `main`). Verify with
+  `git branch --show-current` + `git status` (must be clean) before editing.
+- **Also read**: `CLAUDE.md` (session protocol + working rules) and
+  `docs/COMPLIANCE_RULES.md`. This file is the single source of truth for
+  UI phase status/evidence/next action.
+- **Current phase**: UI8 simple-direction pilot — landing page (`/`) done in
+  the owner's approved style (strict black/white, pure-black dark bg,
+  minimal shell nav, no section divider lines). Last commits:
+  `c4ffaa6` (B/W spread landing) → `c5bc603` (pure black + minimal nav,
+  owner: "nice nice") → `f52f0b6` (divider lines removed) → docs `3510743`.
+- **Latest preview (Vercel, NOT production)**:
+  https://portfolio-generator-and-roaster-b3nly57dg.vercel.app
+  (`vercel inspect`: target=preview, status=Ready; login required —
+  Deployment Protection is on).
+- **Design direction (owner-approved 2026-12-10)**: pure black & white, thin
+  1px borders only where needed, **no** ember/orange, **no** brutal shadows
+  or thick boxes, text spread across the page (`max-w-6xl`, left-aligned,
+  multi-column sections), generous spacing instead of divider lines,
+  dark bg = `#000000`. Full rationale: `docs/DECISIONS.md` (2026-12-10 row).
+- **Exact next action**: wait for owner to pick the next page —
+  `/roast` or `/generator` — then restyle **only that page** in the same
+  approved style, rebuild + test + lint, commit, deploy a Vercel **preview**,
+  update this file, and stop for owner confirmation. One page per stage.
+  API/business logic stays frozen. Do **not** resume UI7 until the simple
+  rollout is done. Production promotion only on explicit owner instruction.
+- **Quick commands** (always from `client/`):
+  `npm run build` · `npm test` · `npm run lint` ·
+  local check: `npx vite preview --port 4173` → http://localhost:4173 ·
+  preview deploy (from repo root):
+  `npx vercel deploy --yes --project portfolio-generator-and-roaster --non-interactive`
+  then `npx vercel inspect <url> --non-interactive` for target/status.
+
 ## Scope and rules
 
 The roast expansion is complete. This phase covers the client UI rewrite and
@@ -79,8 +113,12 @@ separate, explicitly approved task is created.
 ## UI8: Simple landing page pilot (owner redirect: "too bold and chaotic")
 
 - **Status**: Implemented + tested + deployed to **Vercel preview only**.
-  Owner confirmation pending — this stage is **not** approved for production
-  and must not be marked "deployed" (production) until the owner says so.
+  Owner approved revisions 2–3 on 2026-12-10 ("nice nice" → line-removal
+  correction applied). Page-level direction (`/` + shell) is
+  **owner-confirmed**; production is **not** approved — do not mark
+  "deployed" (production) until the owner explicitly instructs it.
+  **Session ended 2026-12-10** — resume from "RESUME HERE" at the top of
+  this file tomorrow.
 - **Revision (2026-12-10, same day)**: owner rejected the first UI8 cut
   (`7a7080c`, narrow centered ember-accent column) as "so ugly... too mushed
   in the middle" and directed: **strict black & white, simple thin borders,
@@ -150,8 +188,10 @@ separate, explicitly approved task is created.
     to Vercel login, so served HTML was **not** verified anonymously
     (mark that check unverified, not passed).
 - **Outstanding Tasks**:
-  - **Owner review of the preview above — BLOCKING.** Do not proceed to other
-    pages until the owner confirms or requests changes.
+  - ~~Owner review of the preview — BLOCKING~~ **Done for `/` + shell**
+    (revisions 2–3 approved above). Still waiting on the owner to choose the
+    next page (`/roast` vs `/generator`) — that choice is the gate for the
+    next stage, per the "RESUME HERE" block.
   - ~~Decide whether to calm the shared shell~~ — **done in revision 2
     above** (`c5bc603`): `Header.tsx`/`Footer.tsx` are now minimal B/W with
     1px borders and no shadows. Remaining shell note: `--color-shadow` /
@@ -162,11 +202,10 @@ separate, explicitly approved task is created.
     build/lint/test evidence each time.
   - Production promotion (merge/push to production) only on explicit owner
     instruction in that message — never to `main` without it.
-- **Exact next action for a new session**: (1) Read `CLAUDE.md`,
-  `docs/COMPLIANCE_RULES.md`, this file; run `git branch --show-current` and
-  `git status` — must be `feature/ui-rewrite`, clean tree. (2) Summarize
-  phase/UI8 status to the owner and **wait for approval of the preview**;
-  do not edit other pages yet.
+- **Exact next action for a new session**: see "RESUME HERE" at the top of
+  this file. In short: verify branch/clean tree, summarize UI8 status, wait
+  for the owner to pick `/roast` or `/generator`, then restyle only that
+  page (preview-only, evidence + docs updated, stop for confirmation).
 - **Deploy gotchas (learned 2026-12-10, verified)**:
   - Always run client commands from `client/` (`cd client; npm run build`).
     Running `npm run build` at repo root uses the root `tsconfig.json`,
