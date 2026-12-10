@@ -13,7 +13,7 @@ function LandingPage() {
   return (
     <div className="bg-bg font-body text-text">
       {/* Hero — spread across the page, left aligned */}
-      <section className="border-b border-border px-6 py-16 sm:py-20">
+      <section className="px-6 py-16 sm:py-20">
         <div className="mx-auto w-full max-w-6xl">
           <p className="text-xs font-medium uppercase tracking-widest text-text-muted">
             Portfolio Generator &middot; AI Code Roaster
@@ -42,7 +42,7 @@ function LandingPage() {
       </section>
 
       {/* Two tools — columns spread across the width */}
-      <section aria-labelledby="tools-heading" className="border-b border-border px-6 py-14">
+      <section aria-labelledby="tools-heading" className="px-6 py-14">
         <div className="mx-auto w-full max-w-6xl">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="tools-heading" className="text-xl font-semibold">
@@ -52,7 +52,7 @@ function LandingPage() {
           </div>
 
           <div className="mt-10 grid gap-10 md:grid-cols-2">
-            <div className="border-t border-border pt-6">
+            <div className="pt-2">
               <h3 className="text-base font-medium">Portfolio Generator</h3>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-text-muted">
                 Fill in your details, preview it live with three templates, and
@@ -63,7 +63,7 @@ function LandingPage() {
               </Link>
             </div>
 
-            <div className="border-t border-border pt-6">
+            <div className="pt-2">
               <h3 className="text-base font-medium">AI Code Roaster</h3>
               <p className="mt-2 max-w-md text-sm leading-relaxed text-text-muted">
                 Paste code in any language and get specific issues, suggested
@@ -78,14 +78,14 @@ function LandingPage() {
       </section>
 
       {/* How it works — three columns across the page */}
-      <section aria-labelledby="how-heading" className="border-b border-border px-6 py-14">
+      <section aria-labelledby="how-heading" className="px-6 py-14">
         <div className="mx-auto w-full max-w-6xl">
           <h2 id="how-heading" className="text-xl font-semibold">
             How it works
           </h2>
 
           <div className="mt-10 grid gap-10 md:grid-cols-3">
-            <div className="border-t border-border pt-5">
+            <div className="pt-1">
               <p className="text-sm text-text-muted">01</p>
               <h3 className="mt-2 text-base font-medium">Pick a tool</h3>
               <p className="mt-1 text-sm leading-relaxed text-text-muted">
@@ -93,7 +93,7 @@ function LandingPage() {
               </p>
             </div>
 
-            <div className="border-t border-border pt-5">
+            <div className="pt-1">
               <p className="text-sm text-text-muted">02</p>
               <h3 className="mt-2 text-base font-medium">Fill it in</h3>
               <p className="mt-1 text-sm leading-relaxed text-text-muted">
@@ -101,7 +101,7 @@ function LandingPage() {
               </p>
             </div>
 
-            <div className="border-t border-border pt-5">
+            <div className="pt-1">
               <p className="text-sm text-text-muted">03</p>
               <h3 className="mt-2 text-base font-medium">Get results</h3>
               <p className="mt-1 text-sm leading-relaxed text-text-muted">
