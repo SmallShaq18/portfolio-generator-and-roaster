@@ -1,11 +1,2 @@
 /** @type {import('tailwindcss').Config} */
-export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}"
-  ],
-  theme: {
-    extend: {}
-  },
-  plugins: []
-};
+export default {darkMode:'class',content:['./index.html','./src/**/*.{js,ts,jsx,tsx}'],theme:{extend:{colors:{bg:'var(--color-bg)',surface:'var(--color-surface)',text:'var(--color-text)','text-muted':'var(--color-text-muted)',border:'var(--color-border)',shadow:'var(--color-shadow)',ember:'var(--color-ember)','ember-soft':'var(--color-ember-soft)','on-ember':'var(--color-on-ember)','on-ember-soft':'var(--color-on-ember-soft)',success:'var(--color-success)','success-soft':'var(--color-success-soft)','success-text':'var(--color-success-text)',warning:'var(--color-warning)','warning-soft':'var(--color-warning-soft)','warning-text':'var(--color-warning-text)','on-warning':'var(--color-on-warning)',error:'var(--color-error)','error-soft':'var(--color-error-soft)','error-text':'var(--color-error-text)','error-accent':'var(--color-error)'},fontFamily:{heading:["'Bricolage Grotesque'","'Inter'",'system-ui','sans-serif'],body:["'Inter'",'system-ui','-apple-system','sans-serif']},boxShadow:{brutal:'6px 6px 0 var(--color-shadow)','brutal-sm':'3px 3px 0 var(--color-shadow)','brutal-lg':'8px 8px 0 var(--color-shadow)','brutal-none':'none'},borderRadius:{brutal:'4px','brutal-lg':'6px'}}},plugins:[]};

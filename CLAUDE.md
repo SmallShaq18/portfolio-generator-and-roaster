@@ -1,10 +1,12 @@
-# Portfolio Roaster — Roast Expansion
+# Portfolio Roaster — UI Rewrite
 
 ## Project
 - What it is: web app that generates portfolio ZIP exports and AI "roasts" of portfolios
 - Current stack: React 19 + Vite + React Router 7 + Tailwind 3 (client, on Vercel);
   Cloudflare Worker (Hono) backend (`worker/`).
-- Working branch: feature/roast-expansion (NEVER commit to main)
+- Roast expansion: complete. API and business logic are now frozen during UI work.
+- Current phase: UI rewrite and finishing touches
+- Working branch: feature/ui-rewrite (NEVER commit to main)
 - Worktree: portfolio-roaster-cloudflare (parent folder is on main; don't edit it)
 
 ## Mandatory rules
@@ -18,16 +20,16 @@
 
 ## Session start protocol
 At the start of EVERY session, before anything else:
-1. Read this file, docs/UPGRADE_ROADMAP.md and docs/DECISIONS.md.
+1. Read this file, docs/UI_ROADMAP.md and docs/COMPLIANCE_RULES.md.
 2. Run `git branch --show-current` and `git status`. If the branch is not
-   feature/roast-expansion, STOP and tell me.
+   feature/ui-rewrite, STOP and tell me.
 3. Summarize: current phase, last completed task, next action. Then wait.
 
 ## Session end protocol
 When I say "wrap up" or a session is ending:
-1. Update docs/UPGRADE_ROADMAP.md (status, evidence, next action).
-2. Log decisions in docs/DECISIONS.md.
-3. Make a small commit with a clear message.
+1. Update docs/UI_ROADMAP.md (status, evidence, outstanding tasks, exact next action).
+2. Log UI decisions in docs/DECISIONS.md when applicable.
+3. Make a small commit with a clear message, including real validation output.
 
 ## Architecture facts
 - Routes: POST /api/export (JSZip), POST /api/roast (Groq via https://api.groq.com/openai/v1/chat/completions, regex fallback), GET /health
@@ -37,7 +39,12 @@ When I say "wrap up" or a session is ending:
 
 ## Working rules
 - Inspect the real code before assuming. Don't trust old docs or summaries.
-- One phase/sub-stage at a time. Stop after each and wait for approval.
+- One UI stage at a time. Stop after each stage and wait for approval.
+- No behavior changes to the API or business logic during UI work.
+- Keep every existing feature working after each stage.
+- Use system fonts or self-hosted free fonts only.
+- Follow `docs/COMPLIANCE_RULES.md` for all UI work.
+- One stage per commit; show real build, lint, and test output.
 - No new dependencies, deploys, Cloudflare resources or secrets changes without approval.
 - Never mark anything complete without evidence. States are distinct:
   documented -> implemented -> integrated -> tested -> deployed.
@@ -52,7 +59,8 @@ When I say "wrap up" or a session is ending:
 - Worker: `cd worker && npm install | npm run dev | npm run typecheck | npm test`
 
 ## Where things live
-- docs/UPGRADE_ROADMAP.md: single source of truth for roast expansion phase status and next action
+- docs/UI_ROADMAP.md: single source of truth for UI rewrite phase status, evidence, outstanding tasks, and exact next action
+- docs/UPGRADE_ROADMAP.md: completed roast expansion roadmap
 - docs/ROADMAP.md: migration roadmap archive
 - docs/DECISIONS.md: decisions and reasons
 - docs/COMPLIANCE_RULES.md: mandatory rules + regulations log

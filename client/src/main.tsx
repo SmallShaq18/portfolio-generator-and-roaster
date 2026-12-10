@@ -3,16 +3,19 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { PortfolioProvider } from './context/portfolioContext'
 import ScrollToTop from './components/ScrollToTop'
+import { ThemeProvider } from './lib/theme'
 import './index.css'
 import App from './App'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <ThemeProvider>
     <PortfolioProvider>
       <BrowserRouter>
       <ScrollToTop />
         <App />
       </BrowserRouter>
     </PortfolioProvider>
+    </ThemeProvider>
   </StrictMode>
 )
