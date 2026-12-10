@@ -81,6 +81,18 @@ separate, explicitly approved task is created.
 - **Status**: Implemented + tested + deployed to **Vercel preview only**.
   Owner confirmation pending — this stage is **not** approved for production
   and must not be marked "deployed" (production) until the owner says so.
+- **Revision (2026-12-10, same day)**: owner rejected the first UI8 cut
+  (`7a7080c`, narrow centered ember-accent column) as "so ugly... too mushed
+  in the middle" and directed: **strict black & white, simple thin borders,
+  text spread across the page**. Revised landing committed as `c4ffaa6`:
+  pure `bg`/`text`/muted tokens (no ember on this page), 1px hairline
+  `border-border` separators, full-width `max-w-6xl` left-aligned sections,
+  tools in 2 columns and how-it-works in 3 columns spread across the width.
+  Evidence: build passed; tests 53/53; lint clean for `HomePage.tsx`;
+  Playwright screenshot 1440px verified (no overflow). New preview:
+  https://portfolio-generator-and-roaster-md3mldmqc.vercel.app
+  (`vercel inspect`: target=preview, status=Ready). Supersedes the
+  `7a7080c` preview below. Owner confirmation still pending.
 - **Owner-approved scope (2026-12-10)**: one page only (`/` landing), minimal
   styling with small brand accents, smaller type and fewer/bolder sections
   removed, Vercel **preview** deploy (not production). API and business
@@ -88,12 +100,13 @@ separate, explicitly approved task is created.
 - **Evidence**:
   - Code: commit `7a7080c` "feat(ui): simplify landing page — calm minimal
     layout" on branch `feature/ui-rewrite`, pushed to origin. Only file
-    changed: `client/src/pages/HomePage.tsx` (62 insertions, 193 deletions).
+    changed: `client/src/pages/HomePage.tsx`     (62 insertions, 193 deletions; superseded by `c4ffaa6` B/W revision
+    above).
     Removed: full-screen hero, mascot/roast illustration, numbered
     "how it works" cards, duplicate CTA sections, page-local footer.
     Kept: both CTAs (`/generator`, `/roast`), `section`/`aria-labelledby`
-    structure, ember (`--color-ember`) only as small accents (status dot,
-    link underlines, primary CTA, list markers), focus-visible rings.
+    structure, focus-visible rings. (First-cut ember accents were removed
+    in the `c4ffaa6` revision.)
   - Build (run from `client/`): `npm run build` passed — `✓ built in 7.99s`,
     main JS 249.36 kB, CSS 48.42 kB.
   - Tests (from `client/`): `npm test` — **53/53 passed** (7 files), including
