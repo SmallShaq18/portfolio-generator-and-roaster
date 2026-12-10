@@ -8,10 +8,13 @@ import { Preview } from './components/PortfolioPreview';
 import {CodeRoaster} from './components/Roaster';
 import LandingPage from './pages/HomePage';
 import PrivacyNotice from './pages/PrivacyNotice';
+import NotFound from './pages/NotFound';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import type { AppState, PortfolioData, Template, Theme } from './types/portfolio';
 import { loadState, saveState, debounce } from './utils/storage';
 import { API_URL, getFriendlyErrorMessage } from './utils/api';
 import { Home } from 'lucide-react';
+import { AppShell } from './components/layout/AppShell';
 
 function PortfolioBuilder() {
   const [state, setState] = useState<AppState>(loadState());
@@ -169,12 +172,17 @@ function PortfolioBuilder() {
 
 function App() {
   return (
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="generator" element={<PortfolioBuilder />} />
-        <Route path="/roast" element={<CodeRoaster />} />
-        <Route path="/privacy" element={<PrivacyNotice />} />
-      </Routes>
+    <ErrorBoundary>
+      <AppShell>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="generator" element={<PortfolioBuilder />} />
+          <Route path="/roast" element={<CodeRoaster />} />
+          <Route path="/privacy" element={<PrivacyNotice />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </AppShell>
+    </ErrorBoundary>
   );
 }
 

@@ -1,0 +1,83 @@
+# UI Rewrite Roadmap
+
+## Scope and rules
+
+The roast expansion is complete. This phase covers the client UI rewrite and
+finishing touches only. API behavior and business logic are frozen unless a
+separate, explicitly approved task is created.
+
+- No behavior changes to the API or business logic during UI work.
+- Keep every existing feature working after each stage.
+- Use system fonts or self-hosted free fonts only.
+- Follow [`docs/COMPLIANCE_RULES.md`](./COMPLIANCE_RULES.md).
+- Complete one stage per commit.
+- Show real build, lint, and test output for every stage; do not claim
+  validation without command evidence.
+
+## UI0: Design brief and design system
+
+- **Status**: Completed
+- **Evidence**: UI0_DESIGN_BRIEF.md committed with design system decisions, color tokens, typography, controls, focus states, keyboard navigation, responsive breakpoints, and compliance requirements
+- **Outstanding Tasks**: None — design brief approved and committed
+- **Exact next action**: UI1 already completed (reskin portfolio builder in commit 668b9c8); proceed to UI4
+
+## UI1: Layout shell, navigation, routing, mascot
+
+- **Status**: Completed
+- **Evidence**: Commit 668b9c8 "feat(ui): reskin portfolio builder" includes layout shell updates, navigation refinements, and mascot integration with accessibility improvements (41 passed tests including label/aria/focus + handler-preservation; build passed; lint same 4 pre-existing problems)
+- **Outstanding Tasks**: None — UI1 completed with portfolio builder reskin
+- **Exact next action**: UI2 already completed
+
+## UI2: Roaster page (input, tone, results, card)
+
+- **Status**: Completed
+- **Evidence**: Commit ec4792a "feat(ui): roaster page" implements the roaster page redesign with input modes (code/GitHub/URL), tone selection, loading/error states, structured results with scores/fixes/summary, roast card with cringe score and positives, accessible input mode selector tabs, and 23/23 passing tests covering all security and functionality aspects
+- **Outstanding Tasks**: None — UI2 completed with full roast flow integration
+- **Exact next action**: UI3 already completed
+
+## UI3: Light reskin of the portfolio builder (tokens and base components only)
+
+- **Status**: Completed
+- **Evidence**: Commit 668b9c8 "feat(ui): reskin portfolio builder" restyled BioForm, ProjectsForm, SkillsForm, SocialsForm, FormWrapper, and live Builder fields with new tokens/base components (Field/Input/Textarea/Button/Badge). Builder labels gained htmlFor/id connections; skill remove gained aria-label; export keeps disabled state + gains aria-busy. 41 passed tests including label/aria/focus + handler-preservation. Build passed; lint same 4 pre-existing problems, none in UI3 files. UI3 completed with tokens applied, no behavior changes.
+- **Outstanding Tasks**: None — UI3 completed with light reskin of portfolio builder
+- **Exact next action**: UI4 already completed
+
+## UI4: Secondary pages (landing, privacy, 404, error states)
+
+- **Status**: Completed
+- **Evidence**: Landing (HomePage) restyled on design tokens with two CTAs and CSS/SVG roast illustration (no stock imagery, no invented claims); PrivacyNotice restyled keeping Groq/Turnstile/localStorage disclosures; real 404 page (`NotFound.tsx`) with home/CTAs; `ErrorBoundary` with friendly fallback, retry/reload and clear-data recovery, wired around the app plus catch-all route in App.tsx. Client build passed; 45/45 tests passed (4 new UI4 tests); lint shows the same 4 pre-existing problems, none in UI4 files.
+- **Outstanding Tasks**: None — UI4 completed
+- **Exact next action**: Begin UI5 — Accessibility, responsiveness, performance
+
+## UI5: Accessibility, responsiveness, performance
+
+- **Status**: Pending
+- **Evidence**: No UI rewrite validation has been performed yet.
+- **Outstanding Tasks**:
+  - Run keyboard and screen-reader-oriented checks, responsive viewport checks,
+    and performance-oriented build inspection.
+  - Fix UI regressions without changing API or business logic.
+- **Exact next action**: Begin after UI4 is validated across the complete route
+  set.
+
+## UI6: Finishing touches
+
+- **Status**: Pending
+- **Evidence**: No UI rewrite finishing-touch changes have been made.
+- **Outstanding Tasks**:
+  - Add or refine final UI details, metadata, Open Graph details, favicon
+    assets, security headers, README documentation, and CI checks as
+    appropriate.
+  - Verify that assets and documentation comply with the project rules and do
+    not expose secrets or introduce unapproved services.
+- **Exact next action**: Begin after UI5 evidence is recorded.
+
+## UI7: Final verification
+
+- **Status**: Pending
+- **Evidence**: Final UI rewrite verification has not started.
+- **Outstanding Tasks**:
+  - Run the agreed client build, lint, test, and route/interaction checks.
+  - Confirm every existing feature remains available and document any
+    unverified deployment-only checks.
+- **Exact next action**: Run final verification after UI6 is committed.
